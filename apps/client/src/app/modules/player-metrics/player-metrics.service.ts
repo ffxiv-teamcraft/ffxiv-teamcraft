@@ -1,7 +1,9 @@
 import { Inject, Injectable } from '@angular/core';
 import { BehaviorSubject, merge, Observable, ReplaySubject, Subject } from 'rxjs';
 import { PLAYER_METRICS_PROBES, PlayerMetricProbe } from './probes/player-metric-probe';
-import { filter, takeUntil } from 'rxjs/operators';
+import { ofMessageType } from '../../core/rxjs/of-message-type';
+import { toIpcData } from '../../core/rxjs/to-ipc-data';
+import { filter, takeUntil, map } from 'rxjs/operators';
 import { ProbeReport } from './model/probe-report';
 import { IpcService } from '../../core/electron/ipc.service';
 import { SettingsService } from '../settings/settings.service';
@@ -61,11 +63,24 @@ export class PlayerMetricsService {
       });
 
     // Autofill log completion on item crafted or gathered.
-    this.events$
-      .pipe(
-        filter(event => {
-          return event.type === MetricType.ITEM && event.data[1] > 0;
+    merge(
+      this.ipc.packets$.pipe(
+        ofMessageType('fishCaught'),
+        toIpcData(),
+        map(packet => {
+          return {
+            type: MetricType.ITEM,
+            data: [packet.itemId, 1],
+            source: ProbeSource.FISHING
+          };
         })
+      ),
+      this.events$
+        .pipe(
+          filter(event => {
+            return event.type === MetricType.ITEM && event.data[1] > 0;
+          })
+        )
       )
       .subscribe(event => {
         // If user disabled automated log completion, skip this
