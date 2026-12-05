@@ -528,7 +528,7 @@
     "Rawsock_details": "不使用 npcap 的话，可以使用 RawSocket 抓包，可能对 VPN 的网络连接有所帮助。但用 RawSocket 抓包会更不稳定一些，而且你需要用管理员权限启动 TC。",
     "Favorite_features": "收藏功能",
     "Favorite_features_explain": "希望在侧边栏收藏部分显示的功能",
-    "Clear_inventory_on_startup": "启动时清空物品栏",
+    "Clear_inventory_on_startup": "启动时清空物品栏 (DEBUG)",
     "Switch_tc_when_switch_ingame_character": "在切换游戏角色时自动切换 Teamcraft 角色",
     "Reset_ignored_characters": "重置已忽略的角色",
     "Reset_ignored_characters_ok": "忽略的角色已被重置",

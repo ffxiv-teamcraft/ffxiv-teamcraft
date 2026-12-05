@@ -528,7 +528,7 @@
     "Rawsock_details": "RawSocket Nutzung, die die Aktivität ohne npcap erfasst, kann bei VPNs helfen. Allerdings ist es weniger zuverlässig und du musst TC jedes mal manuell als Admin ausführen",
     "Favorite_features": "Lieblingsfunktionen",
     "Favorite_features_explain": "Die Funktionen, die du im Favoritenbereich der Seitenleiste angezeigt werden.",
-    "Clear_inventory_on_startup": "Inventar beim Start bereinigen",
+    "Clear_inventory_on_startup": "Inventar beim Start bereinigen (DEBUG)",
     "Switch_tc_when_switch_ingame_character": "Wechsle Teamcraft-Charakter beim Ingame Wechsel",
     "Reset_ignored_characters": "Ignorierte Charaktere zurücksetzen",
     "Reset_ignored_characters_ok": "Ignorierte Charaktere wurden zurückgesetzt",

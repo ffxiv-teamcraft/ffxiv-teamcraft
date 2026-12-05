@@ -528,7 +528,7 @@
     "Rawsock_details": "RawSocket을 사용하면 npcap 없이 트래픽을 캡쳐하므로 VPN 사용시에 도움이 될 수 있습니다. 하지만 전반적으로 신뢰성이 떨어지며 팀크래프트 실행시마다 수동으로 관리자권한 실행을 하셔야 합니다.",
     "Favorite_features": "즐겨찾는 기능",
     "Favorite_features_explain": "사이드바에 원하는 기능을 즐겨찾기로 보여주기.",
-    "Clear_inventory_on_startup": "실행시 소지품 비우기",
+    "Clear_inventory_on_startup": "실행시 소지품 비우기 (DEBUG)",
     "Switch_tc_when_switch_ingame_character": "인게임에서 캐릭터 변경시 팀크래프트 캐릭터도 함께 변경",
     "Reset_ignored_characters": "무시된 캐릭터 초기화",
     "Reset_ignored_characters_ok": "무시된 캐릭터가 초기화되었습니다",
