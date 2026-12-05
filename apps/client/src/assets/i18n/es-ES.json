@@ -528,7 +528,7 @@
     "Rawsock_details": "Usar RawSocket captura los datos sin npcap y puede ser útil con VPNs, pero es generalmente menos fiable y hay que iniciar manualmente TC como administrador todas las veces",
     "Favorite_features": "Funciones favoritas",
     "Favorite_features_explain": "Las funciones que quieres tener en la sección Favoritos de la barra lateral.",
-    "Clear_inventory_on_startup": "Limpiar el inventario al arrancar",
+    "Clear_inventory_on_startup": "Limpiar el inventario al arrancar (DEBUG)",
     "Switch_tc_when_switch_ingame_character": "Cambiar de personaje en Teamcraft cuando se cambia en el juego",
     "Reset_ignored_characters": "Restablecer personajes ignorados",
     "Reset_ignored_characters_ok": "Los personajes ignorados se han restablecido",

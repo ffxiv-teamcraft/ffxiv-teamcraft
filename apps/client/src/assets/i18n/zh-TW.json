@@ -528,7 +528,7 @@
     "Rawsock_details": "使用 RawSocket 無須 npcap 即可進行封包擷取，並有助於 VPN 環境。然而，它整體而言較不穩定，並且你每次都需要手動以管理員身份啟動 TC。",
     "Favorite_features": "收藏功能",
     "Favorite_features_explain": "您想在側邊欄的收藏部分中顯示的功能。",
-    "Clear_inventory_on_startup": "啟動時清空背包",
+    "Clear_inventory_on_startup": "啟動時清空背包 (DEBUG)",
     "Switch_tc_when_switch_ingame_character": "在遊戲中切換角色時，自動切換 Teamcraft 角色",
     "Reset_ignored_characters": "重置已忽略的角色",
     "Reset_ignored_characters_ok": "忽略的角色已被重置",

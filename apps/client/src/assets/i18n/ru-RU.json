@@ -528,7 +528,7 @@
     "Rawsock_details": "Using RawSocket captures the traffic without npcap, and can help with VPNs. However, it's overall less reliable and you need to manually start TC as admin everytime",
     "Favorite_features": "Избранные функции",
     "Favorite_features_explain": "Функции, которые вы хотите показать в разделе Избранное на боковой панели.",
-    "Clear_inventory_on_startup": "Очистить инвентарь при запуске",
+    "Clear_inventory_on_startup": "Очистить инвентарь при запуске (DEBUG)",
     "Switch_tc_when_switch_ingame_character": "Переключать персонажа Teamcraft при переключении в игре",
     "Reset_ignored_characters": "Сброс игнорируемых персонажей",
     "Reset_ignored_characters_ok": "Игнорируемые персонажи были сброшены",
