@@ -814,7 +814,7 @@
         <button (click)="resetIgnoredChars()" nz-button>
           {{ 'SETTINGS.Reset_ignored_characters' | translate }}
         </button>
-        <button (click)="resetLinkedChars()" nz-button nzDanger nz-popconfirm [nzPopconfirmTitle]="'Confirmation' | translate">
+        <button (nzOnConfirm)="resetLinkedChars()" nz-button nzDanger nz-popconfirm [nzPopconfirmTitle]="'Confirmation' | translate">
           {{ 'SETTINGS.Reset_contentid_characters' | translate }}
         </button>
         <div>
