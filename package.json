@@ -285,7 +285,7 @@
     "quicktype-core": "^23.0.107",
     "redis": "^4.6.5",
     "reflect-metadata": "^0.1.13",
-    "semver": "^7.5.2",
+    "semver": "^7.8.6",
     "standard-version": "^9.5.0",
     "subscriptions-transport-ws": "^0.9.19",
     "terser-webpack-plugin": "^5.3.7",
