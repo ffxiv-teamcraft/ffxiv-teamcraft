@@ -12,6 +12,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { LazyDataStateService } from './lazy-data-state.service';
 import { GAME_SERVERS, GAME_SERVERS_PER_DC } from '@ffxiv-teamcraft/data/handmade/game-servers';
 
+const regionLanguages = {
+  [Region.Global]: null,
+  [Region.China]: 'zh',
+  [Region.Korea]: 'ko',
+  [Region.Taiwan]: 'tw'
+} as const;
+
 @Injectable({
   providedIn: 'root'
 })
@@ -156,55 +163,19 @@ export class LazyDataFacade {
             if (!row) {
               return of(null);
             }
-            if (this.translate.currentLang === 'ko') {
-              region = Region.Korea;
+            const language = this.translate.currentLang;
+            const regionalLanguage = language === 'zh' || language === 'ko' || language === 'tw'
+              ? language
+              : regionLanguages[region];
+            if (!regionalLanguage) {
+              return of(row);
             }
-            if (this.translate.currentLang === 'zh') {
-              region = Region.China;
-            }
-            if (this.translate.currentLang === 'tw') {
-              region = Region.Taiwan;
-            }
-            switch (region) {
-              case Region.Global:
-                return of(row);
-              case Region.China:
-                return this.getRow(this.findPrefixedProperty(propertyKey, 'zh') as LazyDataRecordKey, id).pipe(
-                  map(zhRow => {
-                    if (zhRow === null) {
-                      return row;
-                    }
-                    return {
-                      ...row,
-                      ...normalizeI18nName(extendedProperty ? row[extendedProperty as string] : zhRow)
-                    };
-                  })
-                );
-              case Region.Korea:
-                return this.getRow(this.findPrefixedProperty(propertyKey, 'ko') as LazyDataRecordKey, id).pipe(
-                  map(koRow => {
-                    if (koRow === null) {
-                      return row;
-                    }
-                    return {
-                      ...row,
-                      ...normalizeI18nName(extendedProperty ? row[extendedProperty as string] : koRow)
-                    };
-                  })
-                );
-              case Region.Taiwan:
-                return this.getRow(this.findPrefixedProperty(propertyKey, 'tw') as LazyDataRecordKey, id).pipe(
-                  map(twRow => {
-                    if (twRow === null) {
-                      return row;
-                    }
-                    return {
-                      ...row,
-                      ...normalizeI18nName(extendedProperty ? row[extendedProperty as string] : twRow)
-                    };
-                  })
-                );
-            }
+            return this.getRow(this.findPrefixedProperty(propertyKey, regionalLanguage) as LazyDataRecordKey, id).pipe(
+              map(localizedRow => {
+                const localizedName = extendedProperty ? localizedRow?.[extendedProperty as string] : localizedRow;
+                return localizedName ? { ...row, ...normalizeI18nName(localizedName) } : row;
+              })
+            );
           })
         );
       })

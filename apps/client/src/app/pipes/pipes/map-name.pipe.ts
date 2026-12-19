@@ -14,6 +14,6 @@ export class MapNamePipe implements PipeTransform {
 
   transform(id: number): Observable<I18nName> {
     const placeId = mapIds.find((m) => m.id === id)?.zone ?? 1;
-    return this.lazyData.getRow('places', placeId);
+    return this.lazyData.getI18nName('places', placeId);
   }
 }
