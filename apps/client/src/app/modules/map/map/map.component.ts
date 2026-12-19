@@ -5,7 +5,6 @@ import { MapService } from '../map.service';
 import { switchMap } from 'rxjs/operators';
 import { MapMarker } from '../map-marker';
 import { Vector2 } from '@ffxiv-teamcraft/types';
-import { I18nRowPipe } from '../../../core/i18n/i18n-row.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { I18nPipe } from '../../../core/i18n.pipe';
 import { AetheryteNamePipe } from '../../../pipes/pipes/aetheryte-name.pipe';
@@ -25,7 +24,7 @@ import { uniqBy } from 'lodash';
   styleUrls: ['./map.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [DbButtonComponent, NzToolTipModule, NgStyle, ExtendedModule, RouterLink, NzButtonModule, NzIconModule, AsyncPipe, DecimalPipe, AetheryteNamePipe, I18nPipe, TranslateModule, I18nRowPipe]
+  imports: [DbButtonComponent, NzToolTipModule, NgStyle, ExtendedModule, RouterLink, NzButtonModule, NzIconModule, AsyncPipe, DecimalPipe, AetheryteNamePipe, I18nPipe, TranslateModule]
 })
 export class MapComponent extends DialogComponent implements OnInit {
 

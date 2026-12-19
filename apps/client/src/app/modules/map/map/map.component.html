@@ -7,7 +7,7 @@
     @for (aetheryte of map.aetherytes; track aetheryte) {
       <img [ngStyle]="getMarkerStyle(map, aetheryte, true)"
         [src]="getIcon(aetheryte.type)" alt="" class="aetheryte" [class.small]="small"
-        nz-tooltip nzTooltipTitle="{{(aetheryte.id | aetheryteName | i18n) || (aetheryte?.nameid | i18nRow:'places' | i18n)}}">
+        nz-tooltip [nzTooltipTitle]="aetheryte.id | aetheryteName:aetheryte.nameid | i18n">
     }
     @if (unknownPosition) {
       <div class="unknown-position">
