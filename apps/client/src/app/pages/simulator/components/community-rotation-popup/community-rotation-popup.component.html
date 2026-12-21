@@ -6,7 +6,7 @@
   <nz-form-item>
     <nz-form-label [nzSpan]="6">{{'SIMULATOR.COMMUNITY_ROTATIONS.Tags_filter_placeholder' | translate}}</nz-form-label>
     <nz-form-control [nzSpan]="12">
-      <nz-select [(ngModel)]="rotation.tags" [nzDisabled]="!rotation.public" name="tags" nzAllowClear nzMode="multiple"
+      <nz-select [(ngModel)]="rotation.tags" [nzDisabled]="!rotation.public" name="tags" nzAllowClear nzMode="multiple" [nzShowArrow]="false"
         nzShowSearch>
         @for (tag of tags; track tag) {
           <nz-option [nzLabel]="tag.label | translate" [nzValue]="tag.value"></nz-option>
@@ -51,7 +51,7 @@
     <nz-form-label
     [nzSpan]="6">{{'SIMULATOR.COMMUNITY_ROTATIONS.Min_craftsmanship_filter_placeholder' | translate}}</nz-form-label>
     <nz-form-control [nzSpan]="12">
-      <nz-input-number mouseWheel [(ngModel)]="rotation.community.minCraftsmanship"
+      <nz-input-number [nzChangeOnWheel]="false" mouseWheel [(ngModel)]="rotation.community.minCraftsmanship"
         [nzDisabled]="!rotation.public"  [nzMin]="1" [nzStep]="1" name="minCraft"
         (mouseWheelUp)="adjust('minCraftsmanship', 1, 1)"
       (mouseWheelDown)="adjust('minCraftsmanship', -1, 1)"></nz-input-number>
@@ -61,7 +61,7 @@
     <nz-form-label
     [nzSpan]="6">{{'SIMULATOR.COMMUNITY_ROTATIONS.Min_control_filter_placeholder' | translate}}</nz-form-label>
     <nz-form-control [nzSpan]="12">
-      <nz-input-number mouseWheel [(ngModel)]="rotation.community.minControl"
+      <nz-input-number [nzChangeOnWheel]="false" mouseWheel [(ngModel)]="rotation.community.minControl"
         [nzDisabled]="!rotation.public" [nzMin]="1" [nzStep]="1" name="minControl"
         (mouseWheelUp)="adjust('minControl', 1, 1)"
       (mouseWheelDown)="adjust('minControl', -1, 1)"></nz-input-number>
@@ -71,7 +71,7 @@
     <nz-form-label
     [nzSpan]="6">{{'SIMULATOR.COMMUNITY_ROTATIONS.Min_cp_filter_placeholder' | translate}}</nz-form-label>
     <nz-form-control [nzSpan]="12">
-      <nz-input-number mouseWheel [(ngModel)]="rotation.community.minCp"
+      <nz-input-number [nzChangeOnWheel]="false" mouseWheel [(ngModel)]="rotation.community.minCp"
         [nzDisabled]="!rotation.public" [nzMin]="1" [nzStep]="1" name="minCP"
         (mouseWheelUp)="adjust('minCp', 1, 1)"
       (mouseWheelDown)="adjust('minCp', -1, 1)"></nz-input-number>

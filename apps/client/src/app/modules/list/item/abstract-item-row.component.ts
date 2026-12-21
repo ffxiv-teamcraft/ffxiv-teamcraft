@@ -40,6 +40,7 @@ import { RelationshipsComponent } from '../../item-details/relationships/relatio
 import { uniq } from 'lodash';
 
 @Component({
+  standalone: false,
   template: ''
 })
 export class AbstractItemRowComponent extends TeamcraftOptimizedComponent implements OnInit {
@@ -388,7 +389,7 @@ export class AbstractItemRowComponent extends TeamcraftOptimizedComponent implem
   }
 
   itemDoneChanged(newValue: number, item: ListRow): void {
-    if (newValue.toString().length === 0) {
+    if (newValue === null || newValue.toString().length === 0) {
       return;
     }
     if (this.settings.displayRemaining) {

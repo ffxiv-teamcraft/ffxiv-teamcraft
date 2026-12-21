@@ -11,7 +11,7 @@ import { CharacterNamePipe } from '../../../pipes/pipes/character-name.pipe';
 import { PageLoaderComponent } from '../../../modules/page-loader/page-loader/page-loader.component';
 import { ReplaySimulationComponent } from '../../../modules/crafting-replay/replay-simulation/replay-simulation.component';
 import { UserAvatarComponent } from '../../../modules/user-avatar/user-avatar/user-avatar.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { FullpageMessageComponent } from '../../../modules/fullpage-message/fullpage-message/fullpage-message.component';
 import { AsyncPipe, DatePipe } from '@angular/common';
 

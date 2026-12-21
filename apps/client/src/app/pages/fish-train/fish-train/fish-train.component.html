@@ -202,7 +202,7 @@
                              (ngModelChange)="timeTravel$.next($event)"></nz-slider>
                 </div>
                 <div class="time-control-buttons">
-                  <nz-button-group>
+                  <div class="ant-btn-group">
                     <button nz-button nz-tooltip [disabled]="playSub !== undefined" nzType="primary" (click)="play(fishTrain.start, fishTrain.end)">
                       <span nz-icon nzType="caret-right" nzTheme="outline"></span>
                     </button>
@@ -215,7 +215,7 @@
                     <button nz-button nz-tooltip [nzTooltipTitle]="'COMMON.Reset' | translate" (click)="stop()">
                       <span nz-icon nzType="reload" nzTheme="outline"></span>
                     </button>
-                  </nz-button-group>
+                  </div>
                 </div>
               </div>
             </div>

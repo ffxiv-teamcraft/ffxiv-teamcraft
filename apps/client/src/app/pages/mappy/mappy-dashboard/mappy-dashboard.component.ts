@@ -14,7 +14,7 @@ import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzWaveModule } from 'ng-zorro-antd/core/wave';
 import { NzButtonModule } from 'ng-zorro-antd/button';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { MappyService } from '../../../core/database/mappy.service';
 import { uniq } from 'lodash';

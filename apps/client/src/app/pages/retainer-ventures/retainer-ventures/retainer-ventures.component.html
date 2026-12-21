@@ -54,20 +54,20 @@
   <nz-form-item>
     <nz-form-label>{{'Level' | translate}}</nz-form-label>
     <nz-form-control>
-      <nz-input-number formControlName="level" nzMin="1"></nz-input-number>
+      <nz-input-number [nzChangeOnWheel]="false" formControlName="level" nzMin="1"></nz-input-number>
     </nz-form-control>
   </nz-form-item>
   <nz-form-item>
     <nz-form-label>{{'RETAINER_VENTURES.Retainer_ilvl' | translate}}</nz-form-label>
     <nz-form-control>
-      <nz-input-number formControlName="ilvl" nzMin="1"></nz-input-number>
+      <nz-input-number [nzChangeOnWheel]="false" formControlName="ilvl" nzMin="1"></nz-input-number>
     </nz-form-control>
   </nz-form-item>
   @if (form.get('job').value >= 16 && form.get('job').value <= 18) {
     <nz-form-item>
       <nz-form-label>{{'RETAINER_VENTURES.Gathering' | translate}}</nz-form-label>
       <nz-form-control>
-        <nz-input-number formControlName="gathering" nzMin="0"></nz-input-number>
+        <nz-input-number [nzChangeOnWheel]="false" formControlName="gathering" nzMin="0"></nz-input-number>
       </nz-form-control>
     </nz-form-item>
   }
@@ -75,7 +75,7 @@
     <nz-form-item>
       <nz-form-label>{{73 | i18nRow:'baseParams' | i18n}}</nz-form-label>
       <nz-form-control>
-        <nz-input-number formControlName="perception" nzMin="0"></nz-input-number>
+        <nz-input-number [nzChangeOnWheel]="false" formControlName="perception" nzMin="0"></nz-input-number>
       </nz-form-control>
     </nz-form-item>
   }

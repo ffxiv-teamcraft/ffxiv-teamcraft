@@ -10,7 +10,7 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { RouterLink } from '@angular/router';
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
 import { AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzListModule } from 'ng-zorro-antd/list';
 
 @Component({

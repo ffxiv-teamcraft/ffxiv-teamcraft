@@ -5,7 +5,7 @@ import { PipesModule } from '../../pipes/pipes.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule, Routes } from '@angular/router';
 import { FoodPickerComponent } from './food-picker/food-picker.component';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 
 import { MapModule } from '../../modules/map/map.module';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';

@@ -10,7 +10,7 @@ import { VersionLockGuard } from '../version-lock/version-lock.guard';
 import { RouterModule, Routes } from '@angular/router';
 import { PipesModule } from '../../pipes/pipes.module';
 import { CoreModule } from '../../core/core.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { UserAvatarModule } from '../../modules/user-avatar/user-avatar.module';
 
 const routes: Routes = [

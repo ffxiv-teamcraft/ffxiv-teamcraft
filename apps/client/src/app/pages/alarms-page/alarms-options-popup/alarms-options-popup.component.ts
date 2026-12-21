@@ -14,7 +14,7 @@ import { NzSwitchModule } from 'ng-zorro-antd/switch';
 
 import { FormsModule } from '@angular/forms';
 import { NzSliderModule } from 'ng-zorro-antd/slider';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-alarms-options-popup',

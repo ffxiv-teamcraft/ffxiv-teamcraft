@@ -10,7 +10,7 @@ import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-m
 import { MapModule } from '../../modules/map/map.module';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MarketboardModule } from '../../modules/marketboard/marketboard.module';
 
 

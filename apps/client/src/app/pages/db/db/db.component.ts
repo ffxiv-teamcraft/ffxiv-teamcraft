@@ -10,7 +10,7 @@ import { Language } from '../../../core/data/language';
 import { I18nToolsService } from '../../../core/tools/i18n-tools.service';
 import { SettingsService } from '../../../modules/settings/settings.service';
 import { QuickSearchComponent } from '../../../modules/quick-search/quick-search/quick-search.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-db',

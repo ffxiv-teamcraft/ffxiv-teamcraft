@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { I18nDisplayComponent } from './i18n-display/i18n-display.component';
 import { RouterModule } from '@angular/router';
 import { TooltipModule } from '../tooltip/tooltip.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 
 @NgModule({
     imports: [

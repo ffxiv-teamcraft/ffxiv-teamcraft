@@ -14,7 +14,7 @@ import { Job } from '@ffxiv-teamcraft/data/model/lazy-equipment';
 
 import { NzTimelineModule } from 'ng-zorro-antd/timeline';
 import { NzAlertModule } from 'ng-zorro-antd/alert';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 
 @Component({

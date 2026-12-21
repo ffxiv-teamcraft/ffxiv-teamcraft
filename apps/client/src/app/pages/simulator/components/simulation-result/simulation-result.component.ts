@@ -9,7 +9,7 @@ import { IngameStarsPipe } from '../../../../pipes/pipes/ingame-stars.pipe';
 import { IfMobilePipe } from '../../../../pipes/pipes/if-mobile.pipe';
 import { FloorPipe } from '../../../../pipes/pipes/floor.pipe';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
-import { ExtendedModule } from '@angular/flex-layout/extended';
+import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { NzProgressModule } from 'ng-zorro-antd/progress';
 import { FormsModule } from '@angular/forms';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
@@ -18,10 +18,10 @@ import { NzWaveModule } from 'ng-zorro-antd/core/wave';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { I18nNameComponent } from '../../../../core/i18n/i18n-name/i18n-name.component';
 import { ItemNameClipboardDirective } from '../../../../core/item-name-clipboard.directive';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { ItemIconComponent } from '../../../../modules/item-icon/item-icon/item-icon.component';
 import { NgStyle, DecimalPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 
 @Component({
@@ -30,7 +30,7 @@ import { NzCardModule } from 'ng-zorro-antd/card';
     styleUrls: ['./simulation-result.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
-    imports: [NzCardModule, FlexModule, ItemIconComponent, NzToolTipModule, ItemNameClipboardDirective, I18nNameComponent, NzButtonModule, NzWaveModule, NzIconModule, NzInputNumberModule, FormsModule, NzProgressModule, NgStyle, ExtendedModule, NzDividerModule, DecimalPipe, TranslateModule, FloorPipe, IfMobilePipe, IngameStarsPipe, I18nPipe, I18nRowPipe]
+    imports: [NzCardModule, FlexModule, ItemIconComponent, NzTooltipModule, ItemNameClipboardDirective, I18nNameComponent, NzButtonModule, NzWaveModule, NzIconModule, NzInputNumberModule, FormsModule, NzProgressModule, NgStyle, ExtendedModule, NzDividerModule, DecimalPipe, TranslateModule, FloorPipe, IfMobilePipe, IngameStarsPipe, I18nPipe, I18nRowPipe]
 })
 export class SimulationResultComponent {
 

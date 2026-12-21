@@ -15,7 +15,7 @@ import { ItemNamePipe } from '../../../../pipes/pipes/item-name.pipe';
 import { I18nPipe } from '../../../../core/i18n.pipe';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
 import { ChartComponent } from './chart.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { AsyncPipe } from '@angular/common';

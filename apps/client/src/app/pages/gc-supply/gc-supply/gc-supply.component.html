@@ -26,7 +26,7 @@
 @if (items$ | async; as supplies) {
   <div class="results" fxLayout="column" fxLayoutGap="10px">
     @for (row of supplies; track row) {
-      <div nz-row nzGutter="10">
+      <div nz-row [nzGutter]="10">
         <div nz-col nzMd="6" nzSm="24">
           <div class="flex-row align-center gap-5">
             <div class="companion-svg" [innerHtml]="row.job | jobUnicode"></div>

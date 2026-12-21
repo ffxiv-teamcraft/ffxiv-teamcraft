@@ -3,6 +3,7 @@ import { BoardCell, LineResult } from '../model/board';
 import { CactpotSolverService } from '../service/cactpot-solver.service';
 
 @Component({
+  standalone: false,
   selector: 'app-board-area',
   templateUrl: 'board-area.component.html',
   styleUrls: ['board-area.component.less']

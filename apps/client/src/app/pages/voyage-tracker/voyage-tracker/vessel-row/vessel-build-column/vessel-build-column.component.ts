@@ -9,8 +9,8 @@ import { combineLatest } from 'rxjs';
 import { safeCombineLatest } from '../../../../../core/rxjs/safe-combine-latest';
 import { map, switchMap } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
-import { FlexModule } from '@angular/flex-layout/flex';
-import { ExtendedModule } from '@angular/flex-layout/extended';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
+import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { NzPopoverModule } from 'ng-zorro-antd/popover';
 import { NgClass, AsyncPipe } from '@angular/common';
 

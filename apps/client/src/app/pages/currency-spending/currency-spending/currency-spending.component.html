@@ -36,7 +36,7 @@
         </nz-option>
       }
     </nz-select>
-    <nz-input-number (ngModelChange)="amount$.next($event)" [ngModel]="amount$ | async" [nzPlaceHolder]="'COMMON.Amount' | translate"
+    <nz-input-number [nzChangeOnWheel]="false" (ngModelChange)="amount$.next($event)" [ngModel]="amount$ | async" [nzPlaceHolder]="'COMMON.Amount' | translate"
     [nzStep]="1" [nzMin]="0"></nz-input-number>
   </div>
 </div>

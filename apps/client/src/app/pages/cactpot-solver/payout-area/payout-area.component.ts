@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { PayoutEntry, PAYOUT_TABLE } from '../model/payout-entry';
 
 @Component({
+  standalone: false,
   selector: 'app-payout-area',
   templateUrl: 'payout-area.component.html',
   styleUrls: ['payout-area.component.less']

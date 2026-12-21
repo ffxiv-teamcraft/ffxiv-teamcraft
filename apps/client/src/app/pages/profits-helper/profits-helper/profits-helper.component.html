@@ -137,7 +137,7 @@
         <app-item-icon [itemId]="row.id" width="32"></app-item-icon>
         <app-i18n-name content="items" [id]="row.id"></app-i18n-name>
         <div fxFlex="1 1 auto"></div>
-        <nz-input-number [(ngModel)]="row.amount" [nzMin]="1"></nz-input-number>
+        <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="row.amount" [nzMin]="1"></nz-input-number>
         <button nz-button nzDanger (click)="removeItemFromList(row.id)">
           <i nz-icon nzType="close" nzTheme="outline"></i>
         </button>

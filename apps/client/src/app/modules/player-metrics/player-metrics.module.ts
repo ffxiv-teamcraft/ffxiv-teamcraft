@@ -33,7 +33,7 @@ import { CoreModule } from '../../core/core.module';
 import { RouterModule } from '@angular/router';
 import { MetricsDisplayEditorComponent } from './display/metrics-display-editor/metrics-display-editor.component';
 import { FormsModule } from '@angular/forms';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FishFilter } from './filters/fish-filter';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { StoreModule } from '@ngrx/store';

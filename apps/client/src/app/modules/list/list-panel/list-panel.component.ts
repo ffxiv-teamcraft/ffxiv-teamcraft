@@ -46,7 +46,7 @@ import { TutorialStepDirective } from '../../../core/tutorial/tutorial-step.dire
 import { ListProgressbarComponent } from '../list-progressbar/list-progressbar.component';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { UserAvatarComponent } from '../../user-avatar/user-avatar/user-avatar.component';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzGridModule } from 'ng-zorro-antd/grid';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzWaveModule } from 'ng-zorro-antd/core/wave';
@@ -56,7 +56,7 @@ import { MouseWheelDirective } from '../../../core/event/mouse-wheel/mouse-wheel
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
 import { I18nNameComponent } from '../../../core/i18n/i18n-name/i18n-name.component';
 import { ItemIconComponent } from '../../item-icon/item-icon/item-icon.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { LazyScrollComponent } from '../../lazy-scroll/lazy-scroll/lazy-scroll.component';
 import { NzCollapseModule } from 'ng-zorro-antd/collapse';
 import { AsyncPipe, UpperCasePipe } from '@angular/common';
@@ -67,7 +67,7 @@ import { AsyncPipe, UpperCasePipe } from '@angular/common';
     styleUrls: ['./list-panel.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
-    imports: [NzCollapseModule, LazyScrollComponent, FlexModule, ItemIconComponent, I18nNameComponent, NzInputNumberModule, MouseWheelDirective, FormsModule, NzButtonModule, NzWaveModule, NzIconModule, NzGridModule, NzToolTipModule, UserAvatarComponent, NzTagModule, RouterLink, ListProgressbarComponent, TutorialStepDirective, ClipboardDirective, NzBadgeModule, NzPopconfirmModule, NzDropDownModule, NzMenuModule, AsyncPipe, UpperCasePipe, I18nPipe, TranslateModule, ItemNamePipe, XivapiIconPipe, PermissionLevelPipe]
+    imports: [NzCollapseModule, LazyScrollComponent, FlexModule, ItemIconComponent, I18nNameComponent, NzInputNumberModule, MouseWheelDirective, FormsModule, NzButtonModule, NzWaveModule, NzIconModule, NzGridModule, NzTooltipModule, UserAvatarComponent, NzTagModule, RouterLink, ListProgressbarComponent, TutorialStepDirective, ClipboardDirective, NzBadgeModule, NzPopconfirmModule, NzDropDownModule, NzMenuModule, AsyncPipe, UpperCasePipe, I18nPipe, TranslateModule, ItemNamePipe, XivapiIconPipe, PermissionLevelPipe]
 })
 export class ListPanelComponent extends TeamcraftComponent {
 
@@ -247,7 +247,7 @@ export class ListPanelComponent extends TeamcraftComponent {
   }
 
   updateAmount(item: ListRow, inputValue: number): void {
-    if (inputValue.toString().length === 0) {
+    if (inputValue === null || inputValue.toString().length === 0) {
       return;
     }
     let updateSubject = this.updateAmountDebounces[item.id];

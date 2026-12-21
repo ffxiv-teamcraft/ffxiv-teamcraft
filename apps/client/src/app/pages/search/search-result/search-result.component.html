@@ -59,9 +59,9 @@
         }
       }
       <div class="input-box align-center justify-center" nz-col>
-        <nz-input-group [nzAddOnBefore]="null | ifRegions:[Region.China, Region.Korea]:(row.recipe !== undefined?addCrafts:null)" [nzCompact]="true"
-          class="amount-input">
-          <nz-input-number mouseWheel
+        <nz-input-group [nzAddOnBefore]="null | ifRegions:[Region.China, Region.Korea]:(row.recipe !== undefined?addCrafts:null)"
+          class="ant-input-group-compact amount-input">
+          <nz-input-number [nzChangeOnWheel]="false" mouseWheel
             [(ngModel)]="row.amount"
             (ngModelChange)="amountChanged.next(row)"
             [class.amount-input-field]="row.recipe !== undefined"

@@ -10,7 +10,7 @@ import { MapPositionComponent } from '../../map/map-position/map-position.compon
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzListModule } from 'ng-zorro-antd/list';
 
 @Component({

@@ -8,7 +8,7 @@ import { I18nPipe } from '../../../../core/i18n.pipe';
 import { NzListModule } from 'ng-zorro-antd/list';
 import { ItemIconComponent } from '../../../../modules/item-icon/item-icon/item-icon.component';
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 
 @Component({

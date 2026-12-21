@@ -8,7 +8,7 @@ import { LazyIconPipe } from '../../../pipes/pipes/lazy-icon.pipe';
 import { XivapiIconPipe } from '../../../pipes/pipes/xivapi-icon.pipe';
 import { ItemNamePipe } from '../../../pipes/pipes/item-name.pipe';
 import { TranslateModule } from '@ngx-translate/core';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzPopoverModule } from 'ng-zorro-antd/popover';
 import { AsyncPipe } from '@angular/common';
 

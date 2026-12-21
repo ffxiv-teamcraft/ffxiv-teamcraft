@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ItemPickerComponent } from './item-picker/item-picker.component';
 import { CoreModule } from '../../core/core.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { ItemIconModule } from '../item-icon/item-icon.module';
 import { ItemPickerService } from './item-picker.service';
 import { TranslateModule } from '@ngx-translate/core';

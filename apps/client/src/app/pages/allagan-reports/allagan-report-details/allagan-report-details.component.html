@@ -203,7 +203,7 @@
             <nz-form-label [nzSpan]="3">{{ 'ALLAGAN_REPORTS.Price' | translate }}</nz-form-label>
             <nz-form-control [nzSpan]="10">
               <nz-input-group class="spawn-input" nzAddOnBefore="$">
-                <nz-input-number class="input-number-with-addon" formControlName="price"></nz-input-number>
+                <nz-input-number [nzChangeOnWheel]="false" class="input-number-with-addon" formControlName="price"></nz-input-number>
               </nz-input-group>
             </nz-form-control>
           </nz-form-item>
@@ -211,7 +211,7 @@
             <nz-form-label [nzSpan]="3">{{ 'ALLAGAN_REPORTS.Product_id' | translate }}</nz-form-label>
             <nz-form-control [nzSpan]="10" [nzExtra]="'ALLAGAN_REPORTS.Product_id_explain' | translate">
               <nz-input-group class="spawn-input" nzAddOnBefore="https://store.finalfantasyxiv.com/ffxivstore/en-us/product/">
-                <nz-input-number class="input-number-with-addon" formControlName="productId"></nz-input-number>
+                <nz-input-number [nzChangeOnWheel]="false" class="input-number-with-addon" formControlName="productId"></nz-input-number>
               </nz-input-group>
             </nz-form-control>
           </nz-form-item>
@@ -303,7 +303,7 @@
                         <nz-option [nzValue]="3973" [nzLabel]="3973 | i18nRow: 'statuses' | i18n"></nz-option><!-- mLure -->
                       </nz-select>
                       <div> >= </div>
-                      <nz-input-number class="lure-stacks" [nzDisabled]="!form.controls['lure'].value" formControlName="lureStacks"
+                      <nz-input-number [nzChangeOnWheel]="false" class="lure-stacks" [nzDisabled]="!form.controls['lure'].value" formControlName="lureStacks"
                                        [nzPlaceHolder]="'DB.FISH.Lure_stacks' | translate" [nzMin]="1" [nzMax]="3"></nz-input-number>
                     </div>
                   </nz-form-control>
@@ -363,7 +363,7 @@
                     <nz-form-label [nzSpan]="3">{{ 'ALLAGAN_REPORTS.Spawn' | translate }}</nz-form-label>
                     <nz-form-control [nzSpan]="10" [nzExtra]="gubalAnalysisSpawn">
                       <nz-input-group class="spawn-input" nzAddOnAfter="h">
-                        <nz-input-number [nzMax]="SPAWN_VALIDATOR.max" [nzMin]="SPAWN_VALIDATOR.min" class="input-number-with-addon"
+                        <nz-input-number [nzChangeOnWheel]="false" [nzMax]="SPAWN_VALIDATOR.max" [nzMin]="SPAWN_VALIDATOR.min" class="input-number-with-addon"
                                          formControlName="spawn"></nz-input-number>
                       </nz-input-group>
                       <ng-template #gubalAnalysisSpawn>
@@ -381,7 +381,7 @@
                     </nz-form-label>
                     <nz-form-control [nzSpan]="10" [nzExtra]="gubalAnalysisDuration">
                       <nz-input-group class="spawn-input" nzAddOnAfter="h">
-                        <nz-input-number [nzMax]="DURATION_VALIDATOR.max" [nzMin]="DURATION_VALIDATOR.min"
+                        <nz-input-number [nzChangeOnWheel]="false" [nzMax]="DURATION_VALIDATOR.max" [nzMin]="DURATION_VALIDATOR.min"
                                          formControlName="duration">
                         </nz-input-number>
                       </nz-input-group>
@@ -409,7 +409,7 @@
                   <nz-form-item>
                     <nz-form-label [nzSpan]="3">{{ 'DB.FISH.Min_gathering' | translate }}</nz-form-label>
                     <nz-form-control [nzSpan]="10" [nzExtra]="gubalAnalysisMinGathering">
-                      <nz-input-number formControlName="minGathering">
+                      <nz-input-number [nzChangeOnWheel]="false" formControlName="minGathering">
                       </nz-input-number>
                       <ng-template #gubalAnalysisMinGathering>
                         @if (gubalSuggestions$ | async; as suggestions) {
@@ -424,7 +424,7 @@
                   <nz-form-item>
                     <nz-form-label [nzSpan]="3">{{ 'ALARMS.CUSTOM.Weather' | translate }}</nz-form-label>
                     <nz-form-control [nzSpan]="10" [nzExtra]="gubalAnalysisWeathers">
-                      <nz-select formControlName="weathers" nzAllowClear nzMode="multiple">
+                      <nz-select formControlName="weathers" nzAllowClear nzMode="multiple" [nzShowArrow]="false">
                         @for (weather of mapWeathers; track weather) {
                           <nz-option [nzLabel]="weather | i18nRow:'weathers' | i18n"
                                      [nzValue]="weather"></nz-option>
@@ -449,7 +449,7 @@
                     <nz-form-item>
                       <nz-form-label [nzSpan]="3">{{ 'ALARMS.CUSTOM.Weather_from' | translate }}</nz-form-label>
                       <nz-form-control [nzSpan]="10" [nzExtra]="gubalAnalysisWeathersFrom">
-                        <nz-select formControlName="weathersFrom" nzAllowClear nzMode="multiple">
+                        <nz-select formControlName="weathersFrom" nzAllowClear nzMode="multiple" [nzShowArrow]="false">
                           @for (weather of mapWeathers; track weather) {
                             <nz-option [nzLabel]="weather | i18nRow:'weathers' | i18n"
                                        [nzValue]="weather"></nz-option>
@@ -514,7 +514,7 @@
             <nz-form-label [nzSpan]="3">{{ 'ALLAGAN_REPORTS.Spawn' | translate }}</nz-form-label>
             <nz-form-control [nzSpan]="10">
               <nz-input-group class="spawn-input" nzAddOnAfter=":00">
-                <nz-input-number [nzMax]="SPAWN_VALIDATOR.max" [nzMin]="SPAWN_VALIDATOR.min" [nzStep]="1" class="input-number-with-addon"
+                <nz-input-number [nzChangeOnWheel]="false" [nzMax]="SPAWN_VALIDATOR.max" [nzMin]="SPAWN_VALIDATOR.min" [nzStep]="1" class="input-number-with-addon"
                                  formControlName="spawn"></nz-input-number>
               </nz-input-group>
             </nz-form-control>
@@ -522,7 +522,7 @@
           <nz-form-item>
             <nz-form-label [nzSpan]="3" [nzRequired]="form.getRawValue()?.spawn !== null">{{ 'ALLAGAN_REPORTS.Duration' | translate }}</nz-form-label>
             <nz-form-control [nzSpan]="10">
-              <nz-input-number [nzMax]="DURATION_VALIDATOR.max" [nzMin]="DURATION_VALIDATOR.min"
+              <nz-input-number [nzChangeOnWheel]="false" [nzMax]="DURATION_VALIDATOR.max" [nzMin]="DURATION_VALIDATOR.min"
                                formControlName="duration">
               </nz-input-number>
             </nz-form-control>

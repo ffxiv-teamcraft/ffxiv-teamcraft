@@ -5,6 +5,8 @@ import {
   ElementRef,
   HostListener,
   Inject,
+  inject,
+  NgZone,
   OnInit,
   PLATFORM_ID,
   ViewChild
@@ -17,7 +19,7 @@ import { faDiscord, faGithub, faTwitter } from '@fortawesome/fontawesome-free-br
 import { faBell, faCalculator, faGavel, faMap } from '@fortawesome/fontawesome-free-solid';
 import fontawesome from '@fortawesome/fontawesome';
 import { catchError, delay, distinctUntilChanged, filter, first, map, shareReplay, skip, startWith, switchMap, tap } from 'rxjs/operators';
-import { BehaviorSubject, combineLatest, fromEvent, Observable, of, Subject, timer } from 'rxjs';
+import { BehaviorSubject, combineLatest, fromEvent, merge, Observable, of, Subject, timer } from 'rxjs';
 import { AuthFacade } from './+state/auth.facade';
 import { Character } from '@xivapi/angular-client';
 import { NzIconService } from 'ng-zorro-antd/icon';
@@ -61,11 +63,12 @@ import { LocalStorageBehaviorSubject } from './core/rxjs/local-storage-behavior-
 import { Database, objectVal, ref } from '@angular/fire/database';
 import { gameEnv } from '../environments/game-env';
 import { PacketCaptureStatus } from './core/electron/packet-capture-status';
-import { NzBadgeStatusType } from 'ng-zorro-antd/badge/types';
+import { NzBadgeStatusType } from 'ng-zorro-antd/badge';
 import { InventoryCaptureStatus } from './modules/inventory/inventory-capture-status';
 import { PushNotificationsService } from './core/push-notifications.service';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.less'],
@@ -274,6 +277,15 @@ export class AppComponent implements OnInit {
 
     fromEvent(document, 'keydown').subscribe((event: KeyboardEvent) => {
       this.handleKeypressShortcuts(event);
+    });
+
+    // ng-zorro's number inputs no longer ask phones for the numeric keypad by themselves
+    inject(NgZone).runOutsideAngular(() => {
+      merge(fromEvent(document, 'pointerdown'), fromEvent(document, 'focusin')).subscribe(({ target }) => {
+        if (target instanceof HTMLInputElement && target.classList.contains('ant-input-number-input')) {
+          target.inputMode = 'decimal';
+        }
+      });
     });
 
     this.applyTheme(this.settings.theme);

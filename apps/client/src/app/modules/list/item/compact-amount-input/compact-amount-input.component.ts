@@ -52,7 +52,7 @@ export class CompactAmountInputComponent extends TeamcraftComponent {
 
 
   itemDoneChanged(newValue: number, item: ListRow): void {
-    if (newValue.toString().length === 0) {
+    if (newValue === null || newValue.toString().length === 0) {
       return;
     }
     if (this.settings.displayRemaining) {

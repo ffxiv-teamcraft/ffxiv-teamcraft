@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { DbButtonComponent } from '../../../../core/db-button/db-button.component';
 import { MapPositionComponent } from '../../../../modules/map/map-position/map-position.component';
 import { AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 
 @Component({

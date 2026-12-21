@@ -8,7 +8,7 @@ import { I18nPipe } from '../../../core/i18n.pipe';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 
 import { ItemIconComponent } from '../../item-icon/item-icon/item-icon.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-gardening',

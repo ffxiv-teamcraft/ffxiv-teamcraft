@@ -10,7 +10,7 @@ import { LazyDataFacade } from '../../../lazy-data/+state/lazy-data.facade';
 import { WorldNamePipe } from '../../../pipes/pipes/world-name.pipe';
 import { I18nPipe } from '../../../core/i18n.pipe';
 import { NzTableModule } from 'ng-zorro-antd/table';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzAlertModule } from 'ng-zorro-antd/alert';
 import { AsyncPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { DialogComponent } from '../../../core/dialog.component';

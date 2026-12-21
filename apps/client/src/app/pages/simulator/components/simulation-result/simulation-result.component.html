@@ -41,7 +41,7 @@
     <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="10px">
       <div>
         {{'SIMULATOR.Step_counter' | translate}}
-        <nz-input-number (ngModelChange)="snapshotStepChange.emit($event)"
+        <nz-input-number [nzChangeOnWheel]="false" (ngModelChange)="snapshotStepChange.emit($event)"
           [ngModel]="result.simulation.steps.length"
           [nzDisabled]="!snapshotMode"
           [nzMin]="0"

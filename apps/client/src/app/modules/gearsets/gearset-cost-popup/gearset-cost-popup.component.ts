@@ -16,7 +16,7 @@ import { ItemNamePipe } from '../../../pipes/pipes/item-name.pipe';
 import { PageLoaderComponent } from '../../page-loader/page-loader/page-loader.component';
 import { FullpageMessageComponent } from '../../fullpage-message/fullpage-message/fullpage-message.component';
 import { ItemIconComponent } from '../../item-icon/item-icon/item-icon.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { DialogComponent } from '../../../core/dialog.component';
 

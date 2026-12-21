@@ -4,7 +4,7 @@
     <div *ngIf="isDataChecker$ | async">
       <nz-select [ngModel]="sourceFilter$ | async"
                  [nzPlaceHolder]="'ALLAGAN_REPORTS.Sources_filter' | translate"
-                 (ngModelChange)="saveSourceFilter($event)" nzMode="multiple" class="sources-filter">
+                 (ngModelChange)="saveSourceFilter($event)" nzMode="multiple" [nzShowArrow]="false" class="sources-filter">
         <nz-option *ngFor="let source of reportSources" [nzValue]="source" [nzLabel]="('ALLAGAN_REPORTS.SOURCE.' + source) | translate"></nz-option>
       </nz-select>
     </div>
