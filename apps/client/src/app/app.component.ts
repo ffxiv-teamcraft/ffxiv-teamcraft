@@ -279,11 +279,23 @@ export class AppComponent implements OnInit {
       this.handleKeypressShortcuts(event);
     });
 
-    // ng-zorro's number inputs no longer ask phones for the numeric keypad by themselves
+    // ng-zorro's number inputs no longer ask phones for the numeric keypad, nor accept numbers written like "150 000"
     inject(NgZone).runOutsideAngular(() => {
+      const isNumberInput = (target: EventTarget): target is HTMLInputElement => {
+        return target instanceof HTMLInputElement && target.classList.contains('ant-input-number-input');
+      };
       merge(fromEvent(document, 'pointerdown'), fromEvent(document, 'focusin')).subscribe(({ target }) => {
-        if (target instanceof HTMLInputElement && target.classList.contains('ant-input-number-input')) {
+        if (isNumberInput(target)) {
           target.inputMode = 'decimal';
+        }
+      });
+      // Capture, to clean the value before the component reads it
+      fromEvent<InputEvent>(document, 'input', { capture: true }).subscribe(({ target, isComposing }) => {
+        if (isNumberInput(target) && !isComposing) {
+          const cleaned = target.value.replace(/[^\w.,。-]/g, '');
+          if (cleaned !== target.value) {
+            target.value = cleaned;
+          }
         }
       });
     });
