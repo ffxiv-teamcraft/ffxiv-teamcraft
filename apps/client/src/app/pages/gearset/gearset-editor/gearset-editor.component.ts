@@ -364,7 +364,8 @@ export class GearsetEditorComponent extends TeamcraftComponent implements OnInit
       });
     const filters = localStorage.getItem('gearset:filters');
     if (filters) {
-      this.itemFiltersform.patchValue(JSON.parse(filters), { emitEvent: false });
+      // Emptied limits used to be saved as '', which number inputs no longer support
+      this.itemFiltersform.patchValue(JSON.parse(filters, (_, value) => value === '' ? null : value), { emitEvent: false });
     }
     const cacheClone = { ...this.materiaCache };
     Object.entries<any>(cacheClone).forEach(([key, entry]) => {

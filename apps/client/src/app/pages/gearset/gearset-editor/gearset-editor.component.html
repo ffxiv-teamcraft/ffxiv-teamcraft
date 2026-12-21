@@ -70,10 +70,10 @@
               <nz-form-label nzFor="elvl">{{'SEARCH_FILTERS.Level' | translate}}</nz-form-label>
               <nz-form-control>
                 <nz-input-group fxLayout="row" class="input-min-max">
-                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="gearset.level" [nzMin]="0" [nzPrecision]="0" formControlName="elvlMin"
+                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="maxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="elvlMin"
                   id="elvl" class="min"></nz-input-number>
                   <input disabled nz-input placeholder="-" type="text" class="input-splitter">
-                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="gearset.level" [nzMin]="1" [nzPrecision]="0"
+                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="maxLevel" [nzMin]="1" [nzPrecision]="0"
                   formControlName="elvlMax" class="max"></nz-input-number>
                 </nz-input-group>
               </nz-form-control>

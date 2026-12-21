@@ -171,7 +171,7 @@
         </button>
       </span>
       <nz-input-number [nzChangeOnWheel]="false" #input (keypress.enter)="itemDoneChange$.next(input.ngModel)"
-                       (ngModelChange)="itemDoneChange$.next($event)" [disabled]="permissionLevel < 20"
+                       (ngModelChange)="itemDoneChange$.next($event)" (input)="amountTyped($any($event.target).value)" [disabled]="permissionLevel < 20"
                        [ngModel]="settings.displayRemaining? item.done - item.used : item.done"
                        [nzMax]="item.amount"
                        [nzMin]="0"

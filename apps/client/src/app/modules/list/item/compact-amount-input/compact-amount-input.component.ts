@@ -50,6 +50,14 @@ export class CompactAmountInputComponent extends TeamcraftComponent {
     });
   }
 
+  /**
+   * Number inputs ignore what is typed above their maximum until they lose focus, so typing 150 out of 120 would save 15.
+   */
+  amountTyped(text: string): void {
+    if (+text.replace(/,/g, '') > this.item.amount) {
+      this.itemDoneChange$.next(this.item.amount);
+    }
+  }
 
   itemDoneChanged(newValue: number, item: ListRow): void {
     if (newValue === null || newValue.toString().length === 0) {

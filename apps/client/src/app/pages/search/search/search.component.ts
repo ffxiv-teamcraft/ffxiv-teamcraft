@@ -371,7 +371,8 @@ export class SearchComponent extends TeamcraftComponent implements OnInit {
         this.searchType$.next(params.type);
         this.query$.next(params.query);
         if (params.filters !== undefined) {
-          const filters = JSON.parse(atob(params.filters));
+          // Older links can contain '' for an emptied limit, which number inputs no longer support
+          const filters = JSON.parse(atob(params.filters), (_, value) => value === '' ? null : value);
           this.filters$.next(filters);
           return this.filtersToForm(filters, this.filtersForm);
         }

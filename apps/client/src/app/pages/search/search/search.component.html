@@ -319,11 +319,11 @@
                           </div>
                           <nz-input-group nz-col nzMd="11" class="ant-input-group-compact input-range standalone">
                             <div fxLayout="row">
-                              <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMin]="1" [nzMax]="maxStatFilter" [nzPrecision]="0" class="min-input"
+                              <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMin]="0" [nzMax]="maxStatFilter" [nzPrecision]="0" class="min-input"
                                                [nzDisabled]="item.value.exclude"
                                                formControlName="min"
                                                (mouseWheelUp)="adjust('filtersForm', 'min', 1, 0, maxStatFilter, formName, i)"
-                                               (mouseWheelDown)="adjust('filtersForm', 'min', -1, -1, maxStatFilter, formName, i)"></nz-input-number>
+                                               (mouseWheelDown)="adjust('filtersForm', 'min', -1, 0, maxStatFilter, formName, i)"></nz-input-number>
                               <input nzSize="large" disabled nz-input placeholder="-" type="text">
                               <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMin]="1" [nzMax]="maxStatFilter"
                                                [nzDisabled]="item.value.exclude"
