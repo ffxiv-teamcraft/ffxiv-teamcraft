@@ -8,12 +8,12 @@ describe('SimulationService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: SimulationService = TestBed.get(SimulationService);
+    const service: SimulationService = TestBed.inject(SimulationService);
     expect(service).toBeTruthy();
   });
 
   it('Should give the same registry for all regions after patch synchronization', () => {
-    const service: SimulationService = TestBed.get(SimulationService);
+    const service: SimulationService = TestBed.inject(SimulationService);
     const registry = service.getSimulator(Region.Global).CraftingActionsRegistry.ALL_ACTIONS.map(a => a.name);
     const krRegistry = service.getSimulator(Region.Korea).CraftingActionsRegistry.ALL_ACTIONS.map(a => a.name);
     const cnRegistry = service.getSimulator(Region.China).CraftingActionsRegistry.ALL_ACTIONS.map(a => a.name);

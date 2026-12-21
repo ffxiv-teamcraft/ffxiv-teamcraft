@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PipesModule } from '../../pipes/pipes.module';
 import { CoreModule } from '../../core/core.module';
 import { ListModule } from '../../modules/list/list.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';
 import { RouterModule, Routes } from '@angular/router';
 import { MaintenanceGuard } from '../maintenance/maintenance.guard';
@@ -17,7 +17,7 @@ import { ClipboardImportPopupComponent } from './clipboard-import-popup/clipboar
 import { InventoryImportPopupComponent } from './inventory-import-popup/inventory-import-popup.component';
 
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 
 const routes: Routes = [
   {
@@ -44,7 +44,7 @@ const routes: Routes = [
     ItemIconModule,
     MarketboardModule,
     NzPaginationModule,
-    NzToolTipModule,
+    NzTooltipModule,
     RecipeFinderComponent, ClipboardImportPopupComponent, InventoryImportPopupComponent
 ]
 })

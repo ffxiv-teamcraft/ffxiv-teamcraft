@@ -57,10 +57,10 @@
               <nz-form-label nzFor="ilvl">{{'TOOLTIP.Ilvl' | translate}}</nz-form-label>
               <nz-form-control>
                 <nz-input-group fxLayout="row" class="input-min-max">
-                  <nz-input-number [nzMax]="999" [nzMin]="0" [nzPrecision]="0" formControlName="ilvlMin"
+                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="999" [nzMin]="0" [nzPrecision]="0" formControlName="ilvlMin"
                   id="ilvl" class="min"></nz-input-number>
                   <input disabled nz-input placeholder="-" type="text" class="input-splitter">
-                  <nz-input-number [nzMax]="999" [nzMin]="1" [nzPrecision]="0"
+                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="999" [nzMin]="1" [nzPrecision]="0"
                   formControlName="ilvlMax" class="max"></nz-input-number>
                 </nz-input-group>
               </nz-form-control>
@@ -70,10 +70,10 @@
               <nz-form-label nzFor="elvl">{{'SEARCH_FILTERS.Level' | translate}}</nz-form-label>
               <nz-form-control>
                 <nz-input-group fxLayout="row" class="input-min-max">
-                  <nz-input-number [nzMax]="gearset.level" [nzMin]="0" [nzPrecision]="0" formControlName="elvlMin"
+                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="maxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="elvlMin"
                   id="elvl" class="min"></nz-input-number>
                   <input disabled nz-input placeholder="-" type="text" class="input-splitter">
-                  <nz-input-number [nzMax]="gearset.level" [nzMin]="1" [nzPrecision]="0"
+                  <nz-input-number [nzChangeOnWheel]="false" [nzMax]="maxLevel" [nzMin]="1" [nzPrecision]="0"
                   formControlName="elvlMax" class="max"></nz-input-number>
                 </nz-input-group>
               </nz-form-control>
@@ -175,7 +175,7 @@
                 </nz-option-group>
               }
             </nz-select>
-            <nz-input-number [nzMin]="1" [nzMax]="maxLevel" [ngModel]="level$ | async" (ngModelChange)="level$.next($event)" nzSize="small"></nz-input-number>
+            <nz-input-number [nzChangeOnWheel]="false" [nzMin]="1" [nzMax]="maxLevel" [ngModel]="level$ | async" (ngModelChange)="level$.next($event)" nzSize="small"></nz-input-number>
           </div>
         }
         <button nz-button nzShape="circle" nzSize="small" nz-tooltip [nzTooltipTitle]="'GEARSETS.Total_materias_needed' | translate"

@@ -14,7 +14,7 @@ import { CoreModule } from '../../core/core.module';
 import { MapModule } from '../../modules/map/map.module';
 import { ProgressPopupModule } from '../../modules/progress-popup/progress-popup.module';
 import { SettingsModule } from '../../modules/settings/settings.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MaintenanceGuard } from '../maintenance/maintenance.guard';
 import { VersionLockGuard } from '../version-lock/version-lock.guard';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';

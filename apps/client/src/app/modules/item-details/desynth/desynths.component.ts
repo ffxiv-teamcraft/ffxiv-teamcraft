@@ -6,7 +6,7 @@ import { I18nPipe } from '../../../core/i18n.pipe';
 import { ItemIconComponent } from '../../item-icon/item-icon/item-icon.component';
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
 import { ItemRarityDirective } from '../../../core/item-rarity/item-rarity.directive';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { LazyScrollComponent } from '../../lazy-scroll/lazy-scroll/lazy-scroll.component';
 import { NzListModule } from 'ng-zorro-antd/list';
 

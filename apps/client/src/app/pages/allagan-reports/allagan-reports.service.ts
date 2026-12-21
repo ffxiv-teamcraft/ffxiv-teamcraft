@@ -3,7 +3,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { AllaganReport } from './model/allagan-report';
 import { GetItemAllaganReportsQuery, GetItemAllaganReportsQueueQuery } from './allagan-reports.gql';
 import gql from 'graphql-tag';
-import { Apollo } from 'apollo-angular';
+import { Apollo, onlyCompleteData } from 'apollo-angular';
 import { AllaganReportStatus } from './model/allagan-report-status';
 import { AllaganReportQueueEntry } from './model/allagan-report-queue-entry';
 import { map, shareReplay, switchMap } from 'rxjs/operators';
@@ -25,11 +25,11 @@ export class AllaganReportsService {
   }
 
   public getItemReports = (itemId: number) => {
-    return this.getItemAllaganReportsQuery.fetch({ itemId }, { fetchPolicy: 'network-only' });
+    return this.getItemAllaganReportsQuery.fetch({ variables: { itemId }, fetchPolicy: 'network-only' });
   };
 
   public getItemReportsQueue = (itemId: number) => {
-    return this.getItemAllaganReportsQueueQuery.fetch({ itemId }, { fetchPolicy: 'network-only' });
+    return this.getItemAllaganReportsQueueQuery.fetch({ variables: { itemId }, fetchPolicy: 'network-only' });
   };
 
   getDashboardData(): Observable<AllaganMetricsDashboardData> {
@@ -126,6 +126,7 @@ export class AllaganReportsService {
           fetchPolicy: 'network-only',
           pollInterval: 30000
         }).valueChanges.pipe(
+          onlyCompleteData(),
           map(res => {
             return res.data.allagan_reports_queue_aggregate.aggregate.count;
           }),
@@ -148,6 +149,7 @@ export class AllaganReportsService {
       fetchPolicy: 'network-only',
       pollInterval: 30000
     }).valueChanges.pipe(
+      onlyCompleteData(),
       map(res => {
         return res.data.allagan_reports_aggregate.aggregate.count;
       }),

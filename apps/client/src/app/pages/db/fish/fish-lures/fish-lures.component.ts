@@ -11,7 +11,7 @@ import { I18nPipe } from '../../../../core/i18n.pipe';
 import { NzGridModule } from 'ng-zorro-antd/grid';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { LazyRowPipe } from '../../../../pipes/pipes/lazy-row.pipe';
 import { I18nRowPipe } from '../../../../core/i18n/i18n-row.pipe';

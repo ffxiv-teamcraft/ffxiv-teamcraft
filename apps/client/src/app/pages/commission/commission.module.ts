@@ -11,14 +11,14 @@ import { PipesModule } from '../../pipes/pipes.module';
 
 import { CommissionBoardModule } from '../../modules/commission-board/commission-board.module';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { NzGridModule } from 'ng-zorro-antd/grid';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
 import { NzProgressModule } from 'ng-zorro-antd/progress';
 import { NzRateModule } from 'ng-zorro-antd/rate';
@@ -57,7 +57,7 @@ const routes: Routes = [
     NzButtonModule,
     NzDropDownModule,
     NzPopconfirmModule,
-    NzToolTipModule,
+    NzTooltipModule,
     NzEmptyModule,
     NzProgressModule,
     NzRateModule,

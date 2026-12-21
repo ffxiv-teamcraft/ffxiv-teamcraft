@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { LayoutModule } from '@angular/cdk/layout';
 import { HuntingComponent } from './hunting/hunting.component';
 import { GatheredByComponent } from './gathered-by/gathered-by.component';

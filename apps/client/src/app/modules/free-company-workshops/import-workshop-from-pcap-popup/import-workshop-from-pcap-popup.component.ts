@@ -15,7 +15,7 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { NzStepsModule } from 'ng-zorro-antd/steps';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
   selector: 'app-import-workshop-from-pcap-popup',

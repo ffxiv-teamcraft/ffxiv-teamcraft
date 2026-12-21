@@ -12,7 +12,7 @@ import { FishSpotsListComponent } from './fish-spots-list/fish-spots-list.compon
 import { FishHooksetsComponent } from './fish-hooksets/fish-hooksets.component';
 import { FishBaitsComponent } from './fish-baits/fish-baits.component';
 import { FishHoursComponent } from './fish-hours/fish-hours.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { FishDetailsContainerComponent } from './fish-details-container/fish-details-container.component';
 import { PageLoaderComponent } from '../../../modules/page-loader/page-loader/page-loader.component';

@@ -6,7 +6,7 @@ import { MaintenanceGuard } from '../maintenance/maintenance.guard';
 import { VersionLockGuard } from '../version-lock/version-lock.guard';
 import { AllaganReportDetailsComponent } from './allagan-report-details/allagan-report-details.component';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { CoreModule } from '../../core/core.module';
 import { PipesModule } from '../../pipes/pipes.module';
 import { NzDividerModule } from 'ng-zorro-antd/divider';

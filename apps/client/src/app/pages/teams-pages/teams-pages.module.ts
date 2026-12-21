@@ -4,7 +4,7 @@ import { TeamsComponent } from './teams/teams.component';
 import { RouterModule, Routes } from '@angular/router';
 import { TeamsModule } from '../../modules/teams/teams.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';
 
 

@@ -240,7 +240,7 @@ export class SettingsService {
   }
 
   public set minCommissionPrice(price: number) {
-    this.setSetting('commissions:minPrice', price.toString());
+    this.setSetting('commissions:minPrice', (price ?? 0).toString());
   }
 
   public get islandWorkshopRestDay(): number {
@@ -256,7 +256,7 @@ export class SettingsService {
   }
 
   public set materiaConfidenceRate(rate: number) {
-    this.setSetting('materias:confidence', rate.toString());
+    this.setSetting('materias:confidence', (rate ?? 0.66).toString());
   }
 
   public get autoDownloadUpdate(): boolean {
@@ -328,7 +328,7 @@ export class SettingsService {
   }
 
   public set maximumVendorPrice(price: number) {
-    this.setSetting('maximum-vendor-price', price.toString());
+    this.setSetting('maximum-vendor-price', (price ?? 0).toString());
   }
 
   public get maximumTotalVendorPrice(): number {
@@ -336,7 +336,7 @@ export class SettingsService {
   }
 
   public set maximumTotalVendorPrice(price: number) {
-    this.setSetting('maximum-total-vendor-price', price.toString());
+    this.setSetting('maximum-total-vendor-price', (price ?? 0).toString());
   }
 
   public get pageViews(): number {

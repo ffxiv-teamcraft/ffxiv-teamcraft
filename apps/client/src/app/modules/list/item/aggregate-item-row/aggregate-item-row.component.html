@@ -145,11 +145,11 @@
                 nzSize="small" nzPopoverTrigger="click">
           <i nz-icon nzType="select"></i>
           <ng-template #externalCalc>
-            <nz-input-number #numberInput [ngModel]="0"
+            <nz-input-number [nzChangeOnWheel]="false" #numberInput [ngModel]="0"
                              [nzMin]="0" [nzStep]="1"
                              nzAutoFocus></nz-input-number>
-            <button (click)="add(numberInput.value, item, true)" nz-button nzType="primary">+</button>
-            <button (click)="remove(numberInput.value,item,  true)" nz-button nzType="warn">-</button>
+            <button (click)="add(numberInput.value(), item, true)" nz-button nzType="primary">+</button>
+            <button (click)="remove(numberInput.value(),item,  true)" nz-button nzType="warn">-</button>
           </ng-template>
         </button>
       </span>
@@ -161,17 +161,17 @@
                 nzSize="small" nzPopoverTrigger="click">
           <i nz-icon nzType="calculator"></i>
           <ng-template #calculator>
-            <nz-input-number #numberInput (keypress.enter)="add(numberInput.value, item)"
+            <nz-input-number [nzChangeOnWheel]="false" #numberInput (keypress.enter)="add(numberInput.value(), item)"
                              [ngModel]="0" [nzMin]="0"
                              [nzStep]="1"
                              nzAutoFocus></nz-input-number>
-            <button (click)="add(numberInput.value, item)" nz-button nzType="primary">+</button>
-            <button (click)="remove(numberInput.value, item)" nz-button nzType="warn">-</button>
+            <button (click)="add(numberInput.value(), item)" nz-button nzType="primary">+</button>
+            <button (click)="remove(numberInput.value(), item)" nz-button nzType="warn">-</button>
           </ng-template>
         </button>
       </span>
-      <nz-input-number #input (keypress.enter)="itemDoneChange$.next(input.ngModel)"
-                       (ngModelChange)="itemDoneChange$.next($event)" [disabled]="permissionLevel < 20"
+      <nz-input-number [nzChangeOnWheel]="false" #input (keypress.enter)="itemDoneChange$.next(input.ngModel)"
+                       (ngModelChange)="itemDoneChange$.next($event)" (input)="amountTyped($any($event.target).value)" [disabled]="permissionLevel < 20"
                        [ngModel]="settings.displayRemaining? item.done - item.used : item.done"
                        [nzMax]="item.amount"
                        [nzMin]="0"

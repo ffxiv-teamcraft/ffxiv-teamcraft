@@ -10,7 +10,7 @@ import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-m
 import { CoreModule } from '../../core/core.module';
 import { PipesModule } from '../../pipes/pipes.module';
 import { NzSelectModule } from 'ng-zorro-antd/select';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FormsModule } from '@angular/forms';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { MapModule } from '../../modules/map/map.module';

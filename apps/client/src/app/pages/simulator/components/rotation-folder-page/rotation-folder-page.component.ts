@@ -13,7 +13,7 @@ import { PageLoaderComponent } from '../../../../modules/page-loader/page-loader
 import { FullpageMessageComponent } from '../../../../modules/fullpage-message/fullpage-message/fullpage-message.component';
 import { RotationPanelComponent } from '../rotation-panel/rotation-panel.component';
 import { FavoriteButtonComponent } from '../../../../modules/favorites/favorite-button/favorite-button.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { UserAvatarComponent } from '../../../../modules/user-avatar/user-avatar/user-avatar.component';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { AsyncPipe } from '@angular/common';

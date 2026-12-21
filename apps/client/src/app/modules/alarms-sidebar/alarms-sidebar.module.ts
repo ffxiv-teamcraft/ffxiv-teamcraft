@@ -9,7 +9,7 @@ import { AlarmsModule } from '../../core/alarms/alarms.module';
 import { MapModule } from '../map/map.module';
 import { FullpageMessageModule } from '../fullpage-message/fullpage-message.module';
 
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FormsModule } from '@angular/forms';
 
 import { FishingBaitModule } from '../fishing-bait/fishing-bait.module';

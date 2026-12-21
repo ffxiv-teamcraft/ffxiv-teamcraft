@@ -15,7 +15,7 @@ import { AlarmsOptionsPopupComponent } from './alarms-options-popup/alarms-optio
 
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';
 import { SettingsModule } from '../../modules/settings/settings.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FishingBaitModule } from '../../modules/fishing-bait/fishing-bait.module';
 import { MaintenanceGuard } from '../maintenance/maintenance.guard';
 import { VersionLockGuard } from '../version-lock/version-lock.guard';

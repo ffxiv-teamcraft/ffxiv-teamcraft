@@ -13,7 +13,7 @@ import { CommissionBoardModule } from '../../modules/commission-board/commission
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzInputModule } from 'ng-zorro-antd/input';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';

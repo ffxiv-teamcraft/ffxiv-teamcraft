@@ -4,7 +4,7 @@ import { OverlayContainerComponent } from './overlay-container/overlay-container
 import { TranslateModule } from '@ngx-translate/core';
 import { CoreModule } from '../../core/core.module';
 import { FormsModule } from '@angular/forms';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 
 import { NzSliderModule } from 'ng-zorro-antd/slider';
 

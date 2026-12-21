@@ -1,4 +1,4 @@
-import { Injectable, NgZone } from '@angular/core';
+import { Injectable, NgZone, runInInjectionContext } from '@angular/core';
 import { BehaviorSubject, combineLatest, EMPTY, from, Observable, of } from 'rxjs';
 import { NgSerializerService } from '@kaiu/ng-serializer';
 import { PendingChangesService } from './pending-changes/pending-changes.service';
@@ -322,7 +322,7 @@ export class UserService extends FirestoreStorage<TeamcraftUser> {
   }
 
   private getSnapshotData(ref: DocumentReference): Observable<DocumentData | undefined> {
-    return docSnapshots(ref).pipe(
+    return runInInjectionContext(this.injector, () => docSnapshots(ref)).pipe(
       filter(snap => !snap.metadata.hasPendingWrites),
       map(snap => snap.data()),
       tap(() => this.recordOperation('read', ref.path))

@@ -37,13 +37,13 @@
 
   <div [nzMd]="{ span: 7, offset: 1, order: 3 }" [nzXXl]="{ span: 5 }" [nzXs]="{ span: 13, offset: 1, order: 2 }"
     nz-col>
-    <nz-input-group class="levels" nzCompact>
+    <nz-input-group class="ant-input-group-compact levels">
       <div class="levels range">{{'LEVEQUESTS.Level_range' | translate}}</div>
-      <nz-input-number (ngModelChange)="setLevel(levelMin$, $event)" [ngModel]="levelMin$.value" [nzMax]="maxLevel"
+      <nz-input-number [nzChangeOnWheel]="false" (ngModelChange)="setLevel(levelMin$, $event)" [ngModel]="levelMin$.value" [nzMax]="maxLevel"
         [nzMin]="1"
       [nzPrecision]="0"></nz-input-number>
       <input disabled nz-input placeholder="-" type="text">
-      <nz-input-number (ngModelChange)="setLevel(levelMax$, $event)" [ngModel]="levelMax$.value" [nzMax]="maxLevel"
+      <nz-input-number [nzChangeOnWheel]="false" (ngModelChange)="setLevel(levelMax$, $event)" [ngModel]="levelMax$.value" [nzMax]="maxLevel"
         [nzMin]="levelMin$.value"
       [nzPrecision]="0"></nz-input-number>
     </nz-input-group>
@@ -73,10 +73,10 @@
         </div>
       </div>
       <div>Lvl</div>
-      <nz-input-number [(ngModel)]="startingLevel" [nzMax]="maxLevel - 1" [nzMin]="1"
+      <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="startingLevel" [nzMax]="maxLevel" [nzMin]="0"
       [nzPrecision]="0"></nz-input-number>
       <div>{{'DB.Exp' | translate}}</div>
-      <nz-input-number [(ngModel)]="startingExp" [nzMax]="getMaxExp(startingLevel) - 1" [nzMin]="0"
+      <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="startingExp" [nzMax]="getMaxExp(startingLevel) - 1" [nzMin]="0"
       [nzPrecision]="0"></nz-input-number>
       <div fxLayout="column" fxLayoutAlign="flex-start flex-start">
         <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="5px">
@@ -159,7 +159,7 @@
                         {{'Hq' | translate}}
                       </label>
                     }
-                    <nz-input-number [(ngModel)]="leve.amount" [nzMax]="999" [nzMin]="0" [nzPrecision]="0"
+                    <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="leve.amount" [nzMax]="999" [nzMin]="0" [nzPrecision]="0"
                     class="amount"></nz-input-number>
                     @if (leve.repeats > 0) {
                       <label [(ngModel)]="leve.allDeliveries" class="all-deliveries"

@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { EMPTY, Observable } from 'rxjs';
-import { catchError, map, scan, skip, startWith } from 'rxjs/operators';
+import { asyncScheduler, EMPTY, Observable } from 'rxjs';
+import { catchError, map, observeOn, scan, skip, startWith } from 'rxjs/operators';
 import { NzModalRef } from 'ng-zorro-antd/modal';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzProgressModule } from 'ng-zorro-antd/progress';
@@ -36,6 +36,8 @@ export class ProgressPopupComponent extends DialogComponent implements OnInit {
       map(counter => Math.ceil(100 * counter / this.count))
     );
     this.operation$.pipe(
+      // Without animation the dialog closes synchronously, which must not happen while this component is initializing
+      observeOn(asyncScheduler),
       catchError((err) => {
         console.error(err);
         this.modalRef.close(new Error());

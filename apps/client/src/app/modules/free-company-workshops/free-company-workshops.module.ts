@@ -5,7 +5,7 @@ import * as fromFreeCompanyWorkshop from './+state/freecompany-workshop.reducer'
 import { EffectsModule } from '@ngrx/effects';
 import { FreeCompanyWorkshopEffects } from './+state/free-company-workshop.effects';
 import { ImportWorkshopFromPcapPopupComponent } from './import-workshop-from-pcap-popup/import-workshop-from-pcap-popup.component';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 
 import { CoreModule } from '../../core/core.module';
 import { NzStepsModule } from 'ng-zorro-antd/steps';

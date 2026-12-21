@@ -108,7 +108,8 @@ export class DataService {
                 operator: '<=',
                 value: f.value.max
               }
-            ];
+              // An emptied limit means no limit
+            ].filter(({ value }) => value !== null && value !== undefined && value !== '');
           }
         } else if (Array.isArray(f.value)) {
           return [{

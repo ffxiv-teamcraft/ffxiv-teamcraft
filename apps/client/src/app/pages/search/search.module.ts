@@ -12,7 +12,7 @@ import { ListModule } from '../../modules/list/list.module';
 import { ListPickerModule } from '../../modules/list-picker/list-picker.module';
 import { ProgressPopupModule } from '../../modules/progress-popup/progress-popup.module';
 import { SettingsModule } from '../../modules/settings/settings.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MarketboardModule } from '../../modules/marketboard/marketboard.module';
 import { RotationsModule } from '../../modules/rotations/rotations.module';
 import { SearchIntroComponent } from './search-intro/search-intro.component';

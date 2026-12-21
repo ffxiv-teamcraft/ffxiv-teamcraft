@@ -5,7 +5,7 @@ import { ReplaySubject } from 'rxjs';
 import { filter, map, switchMap } from 'rxjs/operators';
 import { InventoryService } from '../inventory.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe } from '@angular/common';
 
 @Component({

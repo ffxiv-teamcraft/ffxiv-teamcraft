@@ -47,7 +47,7 @@ import { PageLoaderComponent } from '../../../modules/page-loader/page-loader/pa
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { I18nNameComponent } from '../../../core/i18n/i18n-name/i18n-name.component';
 import { ItemIconComponent } from '../../../modules/item-icon/item-icon/item-icon.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe } from '@angular/common';
 import { QuickSearchComponent } from '../../../modules/quick-search/quick-search/quick-search.component';
 

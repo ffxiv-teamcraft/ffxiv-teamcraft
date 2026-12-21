@@ -1,6 +1,6 @@
 import { FirestoreStorage } from './storage/firestore/firestore-storage';
 import { PersistedFishTrain } from '../../model/other/persisted-fish-train';
-import { Injectable, NgZone } from '@angular/core';
+import { Injectable, NgZone, runInInjectionContext } from '@angular/core';
 import { addDoc, collection, collectionData, doc, Firestore, query, writeBatch } from '@angular/fire/firestore';
 import { NgSerializerService } from '@kaiu/ng-serializer';
 import { PendingChangesService } from './pending-changes/pending-changes.service';
@@ -54,7 +54,7 @@ export class FishTrainService extends FirestoreStorage<PersistedFishTrain> {
 
   getReports(id: string): Observable<TrainFishingReport[]> {
     const collectionRef = collection(this.firestore, this.getBaseUri(), id, 'reports');
-    return collectionData(query(collectionRef)).pipe(
+    return runInInjectionContext(this.injector, () => collectionData(query(collectionRef))).pipe(
       catchError((err) => {
         console.error(err);
         return of([]);

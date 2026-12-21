@@ -12,7 +12,7 @@ import { ItemIconComponent } from '../../../modules/item-icon/item-icon/item-ico
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NgTemplateOutlet, AsyncPipe, DecimalPipe, CurrencyPipe } from '@angular/common';
 
 @Component({

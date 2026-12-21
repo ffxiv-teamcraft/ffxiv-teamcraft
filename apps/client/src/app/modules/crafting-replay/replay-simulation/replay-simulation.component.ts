@@ -13,7 +13,7 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { ActionComponent } from '../../../pages/simulator/components/action/action.component';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { SimulationResultComponent } from '../../../pages/simulator/components/simulation-result/simulation-result.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe } from '@angular/common';
 import { DialogComponent } from '../../../core/dialog.component';
 

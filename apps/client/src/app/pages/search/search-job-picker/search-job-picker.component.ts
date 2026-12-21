@@ -6,7 +6,7 @@ import { LazyDataFacade } from '../../../lazy-data/+state/lazy-data.facade';
 import { JobUnicodePipe } from '../../../pipes/pipes/job-unicode.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgTemplateOutlet, AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-search-job-picker',

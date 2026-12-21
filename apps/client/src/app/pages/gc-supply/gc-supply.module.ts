@@ -12,7 +12,7 @@ import { MaintenanceGuard } from '../maintenance/maintenance.guard';
 import { VersionLockGuard } from '../version-lock/version-lock.guard';
 import { TranslateModule } from '@ngx-translate/core';
 import { CoreModule } from '../../core/core.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { TooltipModule } from '../../modules/tooltip/tooltip.module';
 import { ProgressPopupModule } from '../../modules/progress-popup/progress-popup.module';
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';

@@ -5,18 +5,21 @@
       "typescriptMismatch": false,
       "versionMismatch": false
     },
-    "analytics": false,
     "packageManager": "yarn"
+  },
+  "analytics": false,
+  "tui": {
+    "enabled": false
   },
   "defaultProject": "client",
   "generators": {
     "@nx/angular:application": {
       "style": "less",
-      "linter": "tslint",
+      "linter": "eslint",
       "e2eTestRunner": "cypress"
     },
     "@nx/angular:library": {
-      "linter": "tslint"
+      "linter": "eslint"
     },
     "@nx/angular:component": {
       "style": "less"

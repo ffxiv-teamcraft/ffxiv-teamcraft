@@ -1,5 +1,5 @@
 <div fxLayout="row" fxLayoutGap="5px">
-  <nz-input-number (keyup.enter)="submit()"
+  <nz-input-number [nzChangeOnWheel]="false" (keyup.enter)="submit()"
                    [(ngModel)]="value"
                    [nzStep]="1"
                    autofocus

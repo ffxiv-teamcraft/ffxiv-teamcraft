@@ -40,6 +40,7 @@ import { RelationshipsComponent } from '../../item-details/relationships/relatio
 import { uniq } from 'lodash';
 
 @Component({
+  standalone: false,
   template: ''
 })
 export class AbstractItemRowComponent extends TeamcraftOptimizedComponent implements OnInit {
@@ -387,8 +388,17 @@ export class AbstractItemRowComponent extends TeamcraftOptimizedComponent implem
     this.listsFacade.updateItem(item, this.finalItem);
   }
 
+  /**
+   * Number inputs ignore what is typed above their maximum until they lose focus, so typing 150 out of 120 would save 15.
+   */
+  amountTyped(text: string): void {
+    if (+text.replace(/,/g, '') > this.item.amount) {
+      this.itemDoneChange$.next(this.item.amount);
+    }
+  }
+
   itemDoneChanged(newValue: number, item: ListRow): void {
-    if (newValue.toString().length === 0) {
+    if (newValue === null || newValue.toString().length === 0) {
       return;
     }
     if (this.settings.displayRemaining) {

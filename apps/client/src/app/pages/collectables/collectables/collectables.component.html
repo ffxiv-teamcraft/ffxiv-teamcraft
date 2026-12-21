@@ -24,7 +24,7 @@
   }
 
   @if (results$ | async; as results) {
-    <nz-tabset [nzAnimated]="false" [nzSelectedIndex]="selectedTab$ | async" (nzSelectedIndexChange)="selectTab($event)">
+    <nz-tabs [nzAnimated]="false" [nzSelectedIndex]="selectedTab$ | async" (nzSelectedIndexChange)="selectTab($event)">
       @for (row of results; track row) {
         <nz-tab [nzTitle]="title">
           <ng-template #title>
@@ -114,7 +114,7 @@
                             </div>
                           }
                           <div fxLayout="row" fxLayoutAlign="flex-end center" fxLayoutGap="5px" nz-col nzMd="6">
-                            <nz-input-number [(ngModel)]="collectable.amount"></nz-input-number>
+                            <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="collectable.amount"></nz-input-number>
                             <button (click)="addItemsToList([{itemId: collectable.itemId, amount: collectable.amount}])" [nzShape]="'circle'"
                               [nzTooltipTitle]="'ITEMS.Add_to_list' | translate"
                               [nzType]="'primary'"
@@ -153,6 +153,6 @@
           </ng-template>
         </nz-tab>
       }
-    </nz-tabset>
+    </nz-tabs>
   }
 </app-page-loader>

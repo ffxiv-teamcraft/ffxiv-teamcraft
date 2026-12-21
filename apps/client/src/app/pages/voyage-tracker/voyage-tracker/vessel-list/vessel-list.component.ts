@@ -5,7 +5,7 @@ import { Submarine } from '../../../../modules/free-company-workshops/model/subm
 import { Airship } from '../../../../modules/free-company-workshops/model/airship';
 import { VesselRowComponent } from '../vessel-row/vessel-row.component';
 import { NgTemplateOutlet } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-vessel-list',

@@ -22,7 +22,7 @@
   }
 
   @if (!invalidInputs && translationDone) {
-    <nz-tabset>
+    <nz-tabs>
       @for (macroTranslatedTab of macroTranslatedTabs; track macroTranslatedTab) {
         <nz-tab [nzTitle]="macroTranslatedTab.label">
           @for (row of macroTranslatedTab.content; track row) {
@@ -30,7 +30,7 @@
           }
         </nz-tab>
       }
-    </nz-tabset>
+    </nz-tabs>
   }
 
   @if (invalidInputs) {

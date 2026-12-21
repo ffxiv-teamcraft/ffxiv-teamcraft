@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PageLoaderComponent } from '../../../modules/page-loader/page-loader/page-loader.component';
 import { CommissionPanelComponent } from '../../../modules/commission-board/commission-panel/commission-panel.component';
 import { FullpageMessageComponent } from '../../../modules/fullpage-message/fullpage-message/fullpage-message.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { AsyncPipe } from '@angular/common';
 

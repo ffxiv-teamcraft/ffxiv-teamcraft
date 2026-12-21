@@ -9,7 +9,7 @@ import { MapComponent } from '../../map/map/map.component';
 import { AsyncPipe } from '@angular/common';
 import { I18nNameComponent } from '../../../core/i18n/i18n-name/i18n-name.component';
 import { ItemIconComponent } from '../../item-icon/item-icon/item-icon.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-island-crop',
