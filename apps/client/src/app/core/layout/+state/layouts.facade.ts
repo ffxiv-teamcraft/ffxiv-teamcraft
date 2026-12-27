@@ -126,34 +126,24 @@ export class LayoutsFacade {
                   if (row.hideUsedRows) {
                     orderedAccepted = orderedAccepted.filter(item => item.used < item.amount);
                   }
-                  const resultWithLevel: FilterResult = orderedAccepted.reduce((acc, item) => {
-                    const gatheredBy = getItemSource(item, DataType.GATHERED_BY);
-                    const craftedBy = getItemSource(item, DataType.CRAFTED_BY);
-                    if (row.filterName.includes('IS_GATHERING') && gatheredBy.type !== undefined) {
-                      const gatherJob = [16, 16, 17, 17, 18, 18][gatheredBy.type];
-                      const requiredLevel = Math.min(gatheringLevels[item.id] || 0, gatheredBy.level);
-                      if (!adaptativeFilter || !layout.filterBasedOnLevel || this.matchesLevel(gearsets, gatherJob, requiredLevel)) {
+                  const resultWithLevel: FilterResult = LayoutsFacade.useLevelFiltering(layout, adaptativeFilter) ? orderedAccepted.reduce((acc, item) => {
+                    if (row.filterName.includes('IS_GATHERING')) {
+                      if (LayoutsFacade.matchesGatheringLevel(item, gearsets, gatheringLevels)) {
                         acc.accepted.push(item);
                       } else {
                         acc.rejected.push(item);
                       }
-                    } else if (row.filterName.includes('IS_CRAFT') && craftedBy.length > 0) {
-                      const match = !layout.filterBasedOnLevel || craftedBy.some((craft) => {
-                        const requiredLevel = craftingLevels[craft.id] || 0;
-                        return this.matchesLevel(gearsets, craft.job, requiredLevel);
-                      });
-                      if (match) {
+                    } else if (row.filterName.includes('IS_CRAFT')) {
+                      if (LayoutsFacade.matchesCraftingLevel(item, gearsets, craftingLevels)) {
                         acc.accepted.push(item);
                       } else {
                         acc.rejected.push(item);
                       }
-                    } else {
-                      acc.accepted.push(item);
                     }
                     return acc;
-                  }, { accepted: [], rejected: [] });
+                  }, { accepted: [], rejected: [] }) : { accepted: orderedAccepted, rejected: [] };
                   orderedAccepted = resultWithLevel.accepted;
-                  if (!adaptativeFilter) {
+                  if (!LayoutsFacade.useLevelFiltering(layout, adaptativeFilter)) {
                     unfilteredRows.push(...resultWithLevel.rejected);
                   }
                   return {
@@ -204,23 +194,10 @@ export class LayoutsFacade {
           map(ordered => ({ rows: ordered.filter(row => (layout.recipeHideCompleted || overrideHideCompleted) ? row.done < row.amount : true), layout }))
         );
       }),
-      withLatestFrom(this.authFacade.gearSets$),
-      map(([{ rows, layout }, gearsets]) => {
-        if (adaptativeFilter) {
-          rows = rows.filter(item => {
-            const gatheredBy = getItemSource(item, DataType.GATHERED_BY);
-            const craftedBy = getItemSource(item, DataType.CRAFTED_BY);
-            if (gatheredBy.type !== undefined) {
-              const gatherJob = [16, 16, 17, 17, 18, 18].indexOf(gatheredBy.type);
-              return this.matchesLevel(gearsets, gatherJob, gatheredBy.level);
-            }
-            if (craftedBy.length > 0) {
-              return craftedBy.some((craft) => {
-                return this.matchesLevel(gearsets, craft.job, craft.lvl);
-              });
-            }
-            return true;
-          });
+      withLatestFrom(this.authFacade.gearSets$, this.lazyData.getEntry('craftingLevels'), this.lazyData.getEntry('gatheringLevels')),
+      map(([{ rows, layout }, gearsets, craftingLevels, gatheringLevels]) => {
+        if (LayoutsFacade.useLevelFiltering(layout, adaptativeFilter)) {
+          rows = rows.filter(item => LayoutsFacade.matchesCraftingLevel(item, gearsets, craftingLevels) && LayoutsFacade.matchesGatheringLevel(item, gearsets, gatheringLevels));
         }
         return {
           title: 'Items',
@@ -280,7 +257,30 @@ export class LayoutsFacade {
     this.store.dispatch(loadListLayout({ key }));
   }
 
-  private matchesLevel(sets: TeamcraftGearsetStats[], job: number, level: number): boolean {
+  private static useLevelFiltering(layout: ListLayout, adaptativeFilter: boolean): boolean {
+    return layout.filterBasedOnLevel || adaptativeFilter;
+  }
+
+  private static matchesCraftingLevel(item: ListRow, sets: TeamcraftGearsetStats[], craftingLevels: Record<number, number>): boolean {
+    const craftedBy = getItemSource(item, DataType.CRAFTED_BY);
+    if (craftedBy === undefined)
+      return true;
+    return craftedBy.length === 0 || craftedBy.some(craft => {
+      const requiredLevel = Math.max(craftingLevels[craft.id] || 0, craft.lvl - 5);
+      return this.matchesLevel(sets, craft.job, requiredLevel);
+    });
+  }
+
+  private static matchesGatheringLevel(item: ListRow, sets: TeamcraftGearsetStats[], gatheringLevels: Record<number, number>): boolean {
+    const gatheredBy = getItemSource(item, DataType.GATHERED_BY);
+    if (gatheredBy === undefined)
+      return true;
+    const gatherJob = [16, 16, 17, 17, 18, 18][gatheredBy.type];
+    const requiredLevel = Math.min(gatheringLevels[item.id] || 0, gatheredBy.level);
+    return this.matchesLevel(sets, gatherJob, requiredLevel);
+  }
+
+  private static matchesLevel(sets: TeamcraftGearsetStats[], job: number, level: number): boolean {
     const set = sets.find(s => s.jobId === job);
     // If we don't find a matching set, return true, they just didn't fill this one.
     return !set || set.level === 0 || set.level >= level;
