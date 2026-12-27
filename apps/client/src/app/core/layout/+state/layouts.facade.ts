@@ -73,7 +73,7 @@ export class LayoutsFacade {
     return combineLatest([layout$, user$, settingsChange$, this.lazyData.getEntry('craftingLevels'), this.lazyData.getEntry('gatheringLevels')])
       .pipe(
         withLatestFrom(this.authFacade.gearSets$),
-        switchMap(([[layout, user, craftingLevels, gatheringLevels], gearsets]) => {
+        switchMap(([[layout, user, _settingsChange, craftingLevels, gatheringLevels], gearsets]) => {
           let starter: ListRow[];
           if (!layout.considerCrystalsAsItems) {
             starter = (list.items || []).filter(row => row.hidden !== true && (row.id < 1 || row.id > 20) || row.id === row.$key);
