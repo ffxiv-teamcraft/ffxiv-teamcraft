@@ -6,7 +6,7 @@
       <nz-select (ngModelChange)="tagsFilter$.next($event)" [ngModel]="tagsFilter$ | async"
         [nzPlaceHolder]="'COMMUNITY_LISTS.Tags_filter_placeholder' | translate"
         fxFlex="1 1 auto"
-        nzMode="multiple">
+        nzMode="multiple" [nzShowArrow]="false">
       @for (tag of tags; track tag) {
         <nz-option [nzLabel]="tag.label | translate" [nzValue]="tag.value"></nz-option>
       }
@@ -20,7 +20,7 @@
     <nz-select (ngModelChange)="excludeFilter$.next($event)" [ngModel]="excludeFilter$ | async"
       [nzPlaceHolder]="'COMMUNITY_LISTS.Exclude_filter_placeholder' | translate"
       fxFlex="1 1 auto"
-      nzMode="multiple">
+      nzMode="multiple" [nzShowArrow]="false">
       @for (tag of tags; track tag) {
         <nz-option [nzLabel]="tag.label | translate" [nzValue]="tag.value"></nz-option>
       }

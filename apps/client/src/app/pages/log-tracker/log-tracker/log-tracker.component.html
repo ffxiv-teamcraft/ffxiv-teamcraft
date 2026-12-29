@@ -10,7 +10,7 @@
     }
   </ng-template>
 
-  <nz-tabset (nzSelectedIndexChange)="setType($event); selectedRecipes = {}" *ngIf="type$ | async as trackerType" [nzSelectedIndex]="trackerType - 1"
+  <nz-tabs (nzSelectedIndexChange)="setType($event); selectedRecipes = {}" *ngIf="type$ | async as trackerType" [nzSelectedIndex]="trackerType - 1"
              nzAnimated="false" [nzTabBarExtraContent]="globalExtra">
     <nz-tab [nzTitle]="'Game_Term/DoH' | translate">
       <ng-container *ngIf="dohTabs$ | async as dohTabs">
@@ -29,7 +29,7 @@
               </div>
             </div>
           </ng-template>
-          <nz-tabset (nzSelectedIndexChange)="dohSubTabIndex = $event; selectedRecipes = {}; ensureCorrectDoHPageDisplayed(dohTabs[$event], 0, true);"
+          <nz-tabs (nzSelectedIndexChange)="dohSubTabIndex = $event; selectedRecipes = {}; ensureCorrectDoHPageDisplayed(dohTabs[$event], 0, true);"
                      nzAnimated="false"
                      nzSize="small" [nzTabBarExtraContent]="globalTabExtraTpl">
             <nz-tab *ngFor="let tab of dohTabs$ | async; let tabIndex = index" [nzTitle]="titleTemplate">
@@ -38,7 +38,7 @@
                   <span class="companion-svg" [innerHtml]="(tabIndex + 8) | jobUnicode"></span>{{ (tabIndex + 8) | i18nRow:'jobName' | i18n }}
                 </div>
               </ng-template>
-              <nz-tabset nzAnimated="false" nzSize="small" nzTabPosition="left" class="vertical-tabs">
+              <nz-tabs nzAnimated="false" nzSize="small" nzTabPosition="left" class="vertical-tabs">
                 <ng-container *ngFor="let page of tab; let pageIndex = index">
                   <nz-tab *ngIf="(!hideCompleted || !isDoHPageDone(page)) && (showNotRequired || page.requiredForAchievement)" [nzTitle]="dohTitleTemplate"
                           (nzSelect)="dohSelectedPage = page.id; selectedRecipes = {}">
@@ -118,9 +118,9 @@
                     </nz-spin>
                   </nz-tab>
                 </ng-container>
-              </nz-tabset>
+              </nz-tabs>
             </nz-tab>
-          </nz-tabset>
+          </nz-tabs>
         </ng-template>
       </ng-container>
     </nz-tab>
@@ -146,7 +146,7 @@
           </div>
         </ng-template>
         <ng-template nz-tab>
-          <nz-tabset (nzSelectedIndexChange)="dolSubTabIndex = $event; ensureCorrectDoLPageDisplayed(dolTabs[$event], 0, true)"
+          <nz-tabs (nzSelectedIndexChange)="dolSubTabIndex = $event; ensureCorrectDoLPageDisplayed(dolTabs[$event], 0, true)"
                      [nzTabBarExtraContent]="extraTemplate"
                      nzAnimated="false"
                      nzSize="small">
@@ -156,7 +156,7 @@
                      class="job-icon">{{ tab.name }}
               </ng-template>
               <ng-template nz-tab>
-                <nz-tabset nzAnimated="false" nzSize="small" nzTabPosition="left" class="vertical-tabs">
+                <nz-tabs nzAnimated="false" nzSize="small" nzTabPosition="left" class="vertical-tabs">
                   <ng-container *ngFor="let page of tab; let pageIndex = index" class="vertical-tabs">
                     <nz-tab *ngIf="!hideCompleted || !isDoLPageDone(page)" [nzTitle]="titleTemplate" (nzSelect)="dolSelectedPage = page.id">
                       <ng-template #titleTemplate>
@@ -210,7 +210,7 @@
                                             </div>
                                             <div *ngIf="node.gatheringNode.limited">
                                               <ng-container *ngFor="let alarm of node.alarms">
-                                                <nz-button-group *ngIf="alarm | alarmDisplay | async as display">
+                                                <div class="ant-btn-group" *ngIf="alarm | alarmDisplay | async as display">
                                                   <button (click)="toggleAlarm(display)" [nzGhost]="!display.registered" [nzSize]="'small'"
                                                           [nzType]="display.spawned?'primary':'default'"
                                                           nz-button
@@ -237,7 +237,7 @@
                                                       </ul>
                                                     </nz-dropdown-menu>
                                                   </ng-container>
-                                                </nz-button-group>
+                                                </div>
                                               </ng-container>
                                             </div>
                                           </div>
@@ -276,10 +276,10 @@
                       </ng-template>
                     </nz-tab>
                   </ng-container>
-                </nz-tabset>
+                </nz-tabs>
               </ng-template>
             </nz-tab>
-          </nz-tabset>
+          </nz-tabs>
         </ng-template>
       </ng-container>
     </nz-tab>
@@ -288,5 +288,5 @@
         <app-fishing-log-tracker *ngIf="trackerType === 3"></app-fishing-log-tracker>
       </ng-template>
     </nz-tab>
-  </nz-tabset>
+  </nz-tabs>
 </ng-container>

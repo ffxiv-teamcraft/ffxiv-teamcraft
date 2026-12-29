@@ -6,7 +6,9 @@
       "jest"
     ],
     "esModuleInterop": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "module": "es2022",
+    "moduleResolution": "bundler"
   },
   "include": [
     "src/**/*.spec.ts",

@@ -22,18 +22,18 @@
     @if (addConsumables) {
       <nz-form-item>
         <nz-form-label>{{'SIMULATOR.Include_consumables_notification_wait_time' | translate}}</nz-form-label>
-        <nz-input-number [(ngModel)]="addConsumablesWaitTime" (ngModelChange)="generateMacros()" [nzMax]="100"
+        <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="addConsumablesWaitTime" (ngModelChange)="generateMacros()" [nzMax]="100"
         [nzMin]="0"></nz-input-number>
       </nz-form-item>
     }
     <nz-form-item>
       <nz-form-label>{{'SIMULATOR.Starting_echo_number' | translate}}</nz-form-label>
-      <nz-input-number [(ngModel)]="echoSeNumber" (ngModelChange)="generateMacros()" [nzDisabled]="!addEcho" [nzMax]="16"
+      <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="echoSeNumber" (ngModelChange)="generateMacros()" [nzDisabled]="!addEcho" [nzMax]="16"
       [nzMin]="1"></nz-input-number>
     </nz-form-item>
     <nz-form-item>
       <nz-form-label>{{'SIMULATOR.Extra_wait' | translate}}</nz-form-label>
-      <nz-input-number [(ngModel)]="extraWait" (ngModelChange)="generateMacros()" [nzMax]="100"
+      <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="extraWait" (ngModelChange)="generateMacros()" [nzMax]="100"
       [nzMin]="0"></nz-input-number>
     </nz-form-item>
     <nz-form-item>

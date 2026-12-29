@@ -7,7 +7,7 @@ import { environment } from '../environments/environment';
 import { RouterModule } from '@angular/router';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { NgSerializerModule } from '@kaiu/ng-serializer';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MarkdownModule } from 'ngx-markdown';
 import { IS_ELECTRON, PlatformService } from './core/tools/platform.service';
 import { AppRoutingModule } from './app-routing.module';
@@ -77,6 +77,7 @@ import { MapModule } from './modules/map/map.module';
 
 import { WorkshopModule } from './modules/workshop/workshop.module';
 import { LayoutModule } from '@angular/cdk/layout';
+import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
 import { CustomItemsModule } from './modules/custom-items/custom-items.module';
 import en from '@angular/common/locales/en';
 import enGB from '@angular/common/locales/en-GB';
@@ -108,7 +109,7 @@ import { NavigationSidebarModule } from './modules/navigation-sidebar/navigation
 import { APP_INITIALIZERS } from './app-initializers';
 import { FreeCompanyWorkshopsModule } from './modules/free-company-workshops/free-company-workshops.module';
 
-import { NzNoAnimationModule } from 'ng-zorro-antd/core/no-animation';
+import { NzNoAnimationModule } from 'ng-zorro-antd/core/animation';
 import * as AllaganReportsGQLProviders from './pages/allagan-reports/allagan-reports.gql';
 import { initialState as listsInitialState, listsReducer } from './modules/list/+state/lists.reducer';
 import { ListsEffects } from './modules/list/+state/lists.effects';
@@ -122,7 +123,7 @@ import { getPerformance, providePerformance } from '@angular/fire/performance';
 import { ListAggregateModule } from './modules/list-aggregate/list-aggregate.module';
 import { BreakpointDebugComponent } from './tools/breakpoint-debug/breakpoint-debug.component';
 import { FishTrainModule } from './modules/fish-train/fish-train.module';
-import { APOLLO_OPTIONS, ApolloModule } from 'apollo-angular';
+import { Apollo, APOLLO_OPTIONS } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { apolloClientFactory } from './apollo-client-factory';
 import { AuthFacade } from './+state/auth.facade';
@@ -260,7 +261,6 @@ const nzConfig: NzConfig = {
     StoreModule.forFeature('lists', listsReducer, { initialState: listsInitialState }),
     EffectsModule.forFeature([ListsEffects]),
     ListAggregateModule,
-    ApolloModule,
     PlayerMetricsModule,
     NzSpaceModule,
     NzLayoutModule,
@@ -282,6 +282,7 @@ const nzConfig: NzConfig = {
 
   providers: [
     GOOGLE_ANALYTICS_ROUTER_INITIALIZER_PROVIDER,
+    Apollo,
     {
       provide: APOLLO_OPTIONS,
       useFactory: apolloClientFactory,
@@ -293,6 +294,8 @@ const nzConfig: NzConfig = {
       useValue: nzConfig
     },
     { provide: NZ_ICONS, useValue: icons },
+    // Native popovers ignore z-index: toasts would end up behind dialogs, and tutorial targets behind their backdrop
+    { provide: OVERLAY_DEFAULT_CONFIG, useValue: { usePopover: false } },
     ...APP_INITIALIZERS,
     ...Object.values(AllaganReportsGQLProviders),
     provideHttpClient(withInterceptorsFromDi()),

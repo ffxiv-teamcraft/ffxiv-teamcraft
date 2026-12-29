@@ -6,13 +6,13 @@ import { MapPositionComponent } from './map-position/map-position.component';
 import { PipesModule } from '../../pipes/pipes.module';
 import { CoreModule } from '../../core/core.module';
 import { MapComponent } from './map/map.component';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { NavigationMapComponent } from './navigation-map/navigation-map.component';
 import { WorldNavigationMapComponent } from './world-navigation-map/world-navigation-map.component';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 
 @NgModule({
   exports: [
@@ -24,7 +24,7 @@ import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
     FlexLayoutModule,
     FormsModule,
     RouterModule,
-    NzToolTipModule,
+    NzTooltipModule,
     PipesModule,
     CoreModule,
     MapPositionComponent,

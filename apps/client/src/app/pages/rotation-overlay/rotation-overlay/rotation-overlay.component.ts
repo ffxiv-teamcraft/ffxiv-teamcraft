@@ -8,7 +8,7 @@ import { SimulationService } from '../../../core/simulation/simulation.service';
 import { SettingsService } from '../../../modules/settings/settings.service';
 import { PageLoaderComponent } from '../../../modules/page-loader/page-loader/page-loader.component';
 import { ActionComponent } from '../../simulator/components/action/action.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { OverlayContainerComponent } from '../../../modules/overlay-container/overlay-container/overlay-container.component';
 import { AsyncPipe } from '@angular/common';
 

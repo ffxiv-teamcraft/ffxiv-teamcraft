@@ -36,12 +36,12 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { ClipboardDirective } from '../../../../core/clipboard.directive';
 import { NzWaveModule } from 'ng-zorro-antd/core/wave';
 import { RotationResultTagComponent } from '../rotation-result-tag/rotation-result-tag.component';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { UserAvatarComponent } from '../../../../modules/user-avatar/user-avatar/user-avatar.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCollapseModule } from 'ng-zorro-antd/collapse';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 
@@ -51,7 +51,7 @@ import { AsyncPipe, DecimalPipe } from '@angular/common';
     styleUrls: ['./rotation-panel.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
-    imports: [NzCollapseModule, FlexModule, UserAvatarComponent, NzTagModule, NzButtonModule, NzIconModule, NzToolTipModule, RotationResultTagComponent, NzWaveModule, ClipboardDirective, RouterLink, NzPopconfirmModule, NzDropDownModule, NzMenuModule, ActionComponent, AsyncPipe, DecimalPipe, TranslateModule]
+    imports: [NzCollapseModule, FlexModule, UserAvatarComponent, NzTagModule, NzButtonModule, NzIconModule, NzTooltipModule, RotationResultTagComponent, NzWaveModule, ClipboardDirective, RouterLink, NzPopconfirmModule, NzDropDownModule, NzMenuModule, ActionComponent, AsyncPipe, DecimalPipe, TranslateModule]
 })
 export class RotationPanelComponent implements OnInit {
 

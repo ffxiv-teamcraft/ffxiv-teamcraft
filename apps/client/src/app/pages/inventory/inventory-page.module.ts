@@ -4,7 +4,7 @@ import { InventoryComponent } from './inventory/inventory.component';
 import { CoreModule } from '../../core/core.module';
 import { RouterModule, Routes } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';
 import { PipesModule } from '../../pipes/pipes.module';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';

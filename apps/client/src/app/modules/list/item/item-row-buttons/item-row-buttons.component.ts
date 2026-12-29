@@ -32,14 +32,14 @@ import { TutorialStepDirective } from '../../../../core/tutorial/tutorial-step.d
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ItemNameClipboardDirective } from '../../../../core/item-name-clipboard.directive';
 import { NzWaveModule } from 'ng-zorro-antd/core/wave';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { MarketboardIconComponent } from '../../../marketboard/marketboard-icon/marketboard-icon.component';
 import { AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
   selector: 'app-item-row-buttons',
@@ -47,7 +47,7 @@ import { FlexModule } from '@angular/flex-layout/flex';
   styleUrls: ['./item-row-buttons.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [FlexModule, MarketboardIconComponent, NzButtonModule, NzWaveModule, ItemNameClipboardDirective, NzIconModule, NzToolTipModule, NzBadgeModule, NzDropDownModule, NzMenuModule, NzPopconfirmModule, TutorialStepDirective, RotationResultTagComponent, AsyncPipe, TranslateModule, CharacterNamePipe]
+  imports: [FlexModule, MarketboardIconComponent, NzButtonModule, NzWaveModule, ItemNameClipboardDirective, NzIconModule, NzTooltipModule, NzBadgeModule, NzDropDownModule, NzMenuModule, NzPopconfirmModule, TutorialStepDirective, RotationResultTagComponent, AsyncPipe, TranslateModule, CharacterNamePipe]
 })
 export class ItemRowButtonsComponent extends TeamcraftComponent {
 

@@ -30,7 +30,7 @@ import { NzListModule } from 'ng-zorro-antd/list';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { I18nDisplayComponent } from '../../../modules/i18n-display/i18n-display/i18n-display.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe, DatePipe, NgIf } from '@angular/common';
 import { LazyPatchContent } from '@ffxiv-teamcraft/data/model/lazy-patch-content';
 import { NzButtonComponent } from 'ng-zorro-antd/button';

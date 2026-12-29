@@ -9,7 +9,7 @@ import { DatabaseModule } from '../../core/database/database.module';
 import { WorkshopPanelComponent } from './workshop-panel/workshop-panel.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { ListModule } from '../list/list.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { CoreModule } from '../../core/core.module';
 
 import { CustomLinksModule } from '../custom-links/custom-links.module';

@@ -13,7 +13,7 @@ import { I18nPipe } from '../../../core/i18n.pipe';
 import { XivapiIconPipe } from '../../../pipes/pipes/xivapi-icon.pipe';
 import { NodeTypeIconPipe } from '../../../pipes/pipes/node-type-icon.pipe';
 import { IfMobilePipe } from '../../../pipes/pipes/if-mobile.pipe';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';

@@ -4,7 +4,7 @@ import { UserAvatarComponent } from './user-avatar/user-avatar.component';
 import { DatabaseModule } from '../../core/database/database.module';
 import { CoreModule } from '../../core/core.module';
 import { RouterModule } from '@angular/router';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 

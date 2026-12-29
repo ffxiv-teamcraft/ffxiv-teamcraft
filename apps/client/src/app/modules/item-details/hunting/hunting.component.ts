@@ -9,7 +9,7 @@ import { I18nPipe } from '../../../core/i18n.pipe';
 import { MapComponent } from '../../map/map/map.component';
 import { MapPositionComponent } from '../../map/map-position/map-position.component';
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe } from '@angular/common';
 import { LazyDataFacade } from '../../../lazy-data/+state/lazy-data.facade';
 import { filter } from 'rxjs/operators';

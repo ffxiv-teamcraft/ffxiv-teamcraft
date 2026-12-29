@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { CommunityListsComponent } from './community-lists/community-lists.component';
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';
 import { ListModule } from '../../modules/list/list.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { RouterModule, Routes } from '@angular/router';
 
 import { TranslateModule } from '@ngx-translate/core';

@@ -7,7 +7,7 @@ import { PipesModule } from '../../pipes/pipes.module';
 
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { TagsPopupComponent } from './tags-popup/tags-popup.component';
 
 import { PermissionsModule } from '../permissions/permissions.module';

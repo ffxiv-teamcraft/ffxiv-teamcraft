@@ -5,7 +5,7 @@ import { observeInput } from '../../../core/rxjs/observe-input';
 import { map, switchMap } from 'rxjs/operators';
 import { combineLatest, of } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
     selector: 'app-materia-slot-icon',

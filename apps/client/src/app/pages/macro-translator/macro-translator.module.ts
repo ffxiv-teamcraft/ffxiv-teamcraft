@@ -6,7 +6,7 @@ import { CoreModule } from '../../core/core.module';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { FormsModule } from '@angular/forms';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MaintenanceGuard } from '../maintenance/maintenance.guard';
 import { VersionLockGuard } from '../version-lock/version-lock.guard';
 

@@ -17,7 +17,7 @@
                 <app-i18n-name [content]="item.contentType || 'items'" [id]="item.id" [fallback]="item.name"></app-i18n-name>
                 <div class="spacer"></div>
                 @if (permissionLevel.value > 10) {
-                  <nz-input-number #amountModifierInput (keypress.enter)="updateAmount(item, amountModifierInput.displayValue); amountModifierInput.blur()"
+                  <nz-input-number [nzChangeOnWheel]="false" #amountModifierInput (keypress.enter)="updateAmount(item, amountModifierInput.displayValue()); amountModifierInput.blur()"
                     mouseWheel (mouseWheelUp)="mouseWheelUpAmount($event, item)" (mouseWheelDown)="mouseWheelDownAmount($event, item)"
                     (ngModelChange)="updateAmount(item, $event)"
                     [disabled]="permissionLevel.value < 30"

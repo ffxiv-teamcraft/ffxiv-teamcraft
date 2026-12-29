@@ -1,4 +1,4 @@
-<nz-tabset [nzSelectedIndex]="selectedTab" class="tabset" nzTabPosition="left">
+<nz-tabs [nzSelectedIndex]="selectedTab" class="tabset" nzTabPosition="left">
   <nz-tab [nzTitle]="'SETTINGS.General' | translate">
     <div fxLayout="column" fxLayoutGap="10px">
       <nz-form-item>
@@ -54,7 +54,7 @@
           <nz-form-control [nzSpan]="12" nzValidateStatus="validating" [nzValidatingTip]="'SETTINGS.Favorite_features_explain' | translate">
             <nz-select [(ngModel)]="sidebarFavorites"
                        (ngModelChange)="settings.sidebarFavorites = sidebarFavorites"
-                       nzShowSearch nzMode="multiple">
+                       nzShowSearch nzMode="multiple" [nzShowArrow]="false">
               @for (item of sidebarItems; track item) {
                 <nz-option [nzLabel]="item.name | translate"
                            [nzValue]="item.link"></nz-option>
@@ -276,13 +276,13 @@
       <nz-form-item>
         <nz-form-label [nzSpan]="5">{{ 'SETTINGS.Maximum_vendor_price' | translate }}</nz-form-label>
         <nz-form-control [nzSpan]="12" [nzExtra]="'SETTINGS.Maximum_vendor_price_explain' | translate">
-          <nz-input-number [(ngModel)]="settings.maximumVendorPrice"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="settings.maximumVendorPrice"></nz-input-number>
         </nz-form-control>
       </nz-form-item>
       <nz-form-item>
         <nz-form-label [nzSpan]="5">{{ 'SETTINGS.Maximum_total_vendor_price' | translate }}</nz-form-label>
         <nz-form-control [nzSpan]="12" [nzExtra]="'SETTINGS.Maximum_total_vendor_price_explain' | translate">
-          <nz-input-number [(ngModel)]="settings.maximumTotalVendorPrice"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="settings.maximumTotalVendorPrice"></nz-input-number>
         </nz-form-control>
       </nz-form-item>
       <nz-form-item class="empty-label">
@@ -334,7 +334,7 @@
       <nz-form-item>
         <nz-form-label [nzSpan]="5">{{ 'SETTINGS.Materia_confidence_rate' | translate }}</nz-form-label>
         <nz-form-control [nzSpan]="12" [nzExtra]="'SETTINGS.Materia_confidence_rate_explain' | translate">
-          <nz-input-number [nzMax]="0.99" [nzMin]="0.1" [nzStep]="0.1" [(ngModel)]="settings.materiaConfidenceRate"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [nzMax]="0.99" [nzMin]="0.1" [nzStep]="0.01" [(ngModel)]="settings.materiaConfidenceRate"></nz-input-number>
         </nz-form-control>
       </nz-form-item>
       <nz-form-item class="empty-label">
@@ -431,7 +431,7 @@
             (ngModelChange)="settings.favoriteAetherytes = favoriteAetherytes"
             [nzMaxMultipleCount]="4"
             nzAllowClear
-            nzMode="multiple"
+            nzMode="multiple" [nzShowArrow]="false"
             style="width: 100%">
             @for (aetheryte of allAetherytes$ | async; track aetheryte) {
               <nz-option
@@ -448,7 +448,7 @@
             [(ngModel)]="unlockedFATEAreas"
             (ngModelChange)="settings.unlockedFATEAreas = unlockedFATEAreas"
             nzAllowClear
-            nzMode="multiple"
+            nzMode="multiple" [nzShowArrow]="false"
             style="width: 100%">
             @for (mapId of globalFATEMapIds; track mapId) {
               <nz-option
@@ -859,7 +859,7 @@
           <nz-form-item nzFlex fxLayoutAlign="flex-start center">
             <nz-form-label nzFor="ignored-inventories">{{ 'SETTINGS.Ignored_inventories' | translate }}</nz-form-label>
             <nz-select [(ngModel)]="ignoredInventories" (ngModelChange)="settings.ignoredInventories = ignoredInventories"
-                       class="ignored-inventories" id="ignored-inventories" nzShowSearch nzMode="multiple" nzAllowClear>
+                       class="ignored-inventories" id="ignored-inventories" nzShowSearch nzMode="multiple" [nzShowArrow]="false" nzAllowClear>
               @for (inventory of inventories; track inventory) {
                 <nz-option [nzLabel]="inventory | translate" [nzValue]="inventory">
                 </nz-option>
@@ -893,4 +893,4 @@
       </div>
     </nz-tab>
   }
-</nz-tabset>
+</nz-tabs>

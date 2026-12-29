@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { BoardCell } from '../model/board';
 
 @Component({
+  standalone: false,
   selector: 'app-cactpot-solver',
   templateUrl: 'cactpot-solver.component.html',
   styleUrls: ['cactpot-solver.component.less']

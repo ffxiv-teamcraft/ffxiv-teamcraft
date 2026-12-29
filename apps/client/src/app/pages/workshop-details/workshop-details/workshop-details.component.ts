@@ -15,7 +15,7 @@ import { FullpageMessageComponent } from '../../../modules/fullpage-message/full
 import { ListPanelComponent } from '../../../modules/list/list-panel/list-panel.component';
 import { NgForTrackByKeyDirective } from '../../../core/track-by/ng-for-track-by-key.directive';
 import { FavoriteButtonComponent } from '../../../modules/favorites/favorite-button/favorite-button.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { AsyncPipe } from '@angular/common';

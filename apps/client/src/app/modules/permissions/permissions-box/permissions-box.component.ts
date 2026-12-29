@@ -17,7 +17,7 @@ import { Workshop } from '../../../model/other/workshop';
 import { IfMobilePipe } from '../../../pipes/pipes/if-mobile.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { PageLoaderComponent } from '../../page-loader/page-loader/page-loader.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzWaveModule } from 'ng-zorro-antd/core/wave';
 import { NzButtonModule } from 'ng-zorro-antd/button';

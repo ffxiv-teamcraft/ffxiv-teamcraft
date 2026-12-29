@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { PermissionsBoxComponent } from './permissions-box/permissions-box.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CoreModule } from '../../core/core.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { NzListModule } from 'ng-zorro-antd/list';
 
 import { FormsModule } from '@angular/forms';

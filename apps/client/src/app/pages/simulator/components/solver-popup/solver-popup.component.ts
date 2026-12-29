@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from "@angular/core";
-import { FlexModule } from "@angular/flex-layout";
+import { FlexModule } from "@ngbracket/ngx-layout";
 import { TranslateModule } from "@ngx-translate/core";
 import { NzButtonModule } from "ng-zorro-antd/button";
 import { ActionComponent } from "../action/action.component";

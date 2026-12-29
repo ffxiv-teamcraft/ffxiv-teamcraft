@@ -26,22 +26,22 @@
     <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="flex-start center">
       <div>
         <nz-input-group [nzAddOnBefore]="'ISLAND_SANCTUARY.Island_level' | translate">
-          <nz-input-number [ngModel]="islandLevel$ | async" (ngModelChange)="islandLevel$.next($event)" [nzMin]="0"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [ngModel]="islandLevel$ | async" (ngModelChange)="islandLevel$.next($event)" [nzMin]="0"></nz-input-number>
         </nz-input-group>
       </div>
       <div>
         <nz-input-group [nzAddOnBefore]="'ISLAND_SANCTUARY.WORKSHOP.Amount_of_workshops' | translate">
-          <nz-input-number [ngModel]="workshops$ | async" (ngModelChange)="workshops$.next($event)" [nzMin]="0"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [ngModel]="workshops$ | async" (ngModelChange)="workshops$.next($event)" [nzMin]="0"></nz-input-number>
         </nz-input-group>
       </div>
       <div>
         <nz-input-group [nzAddOnBefore]="'ISLAND_SANCTUARY.Landmarks' | translate">
-          <nz-input-number [ngModel]="landmarks$ | async" (ngModelChange)="landmarks$.next($event)" [nzMin]="0"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [ngModel]="landmarks$ | async" (ngModelChange)="landmarks$.next($event)" [nzMin]="0"></nz-input-number>
         </nz-input-group>
       </div>
       <div>
         <nz-input-group [nzAddOnBefore]="'ISLAND_SANCTUARY.Workshop_rank' | translate">
-          <nz-input-number [ngModel]="rank$ | async" (ngModelChange)="rank$.next($event)" [nzMin]="0"></nz-input-number>
+          <nz-input-number [nzChangeOnWheel]="false" [ngModel]="rank$ | async" (ngModelChange)="rank$.next($event)" [nzMin]="0"></nz-input-number>
         </nz-input-group>
       </div>
       <div>

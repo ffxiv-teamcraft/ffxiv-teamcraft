@@ -1,7 +1,7 @@
 @if (commissionProfile$ | async; as display) {
   <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="flex-start center">
     @if (display.avgRating > -1 || display.profile.resignedFeedback.length > 0 || display.profile.firedFeedbacks.length > 0) {
-      <nz-rate [ngModel]="display.avgRating" nzDisabled></nz-rate>
+      <nz-rate [ngModel]="display.avgRating" nzAllowHalf nzDisabled></nz-rate>
     } @else {
       {{'COMMISSIONS.PROFILE.No_ratings' | translate}}
     }

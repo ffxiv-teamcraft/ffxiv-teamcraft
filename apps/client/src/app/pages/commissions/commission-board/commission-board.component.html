@@ -18,7 +18,7 @@
           </ng-template>
           <nz-select class="tags-input" [nzPlaceHolder]="'COMMISSIONS.BOARD.Filter_with_tags' | translate" [ngModel]="display.tags"
             (ngModelChange)="tags$.next($event)"
-            nzShowSearch nzAllowClear nzMode="multiple">
+            nzShowSearch nzAllowClear nzMode="multiple" [nzShowArrow]="false">
             @for (tag of commissionTags; track tag) {
               <nz-option [nzValue]="tag.value" [nzLabel]="tag.label | translate"></nz-option>
             }
@@ -31,7 +31,7 @@
           (ngModelChange)="onlyMaterials$.next($event)">{{'COMMISSIONS.CREATION.Only_materials' | translate}}</label>
           <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="5px">
             <div>{{'COMMISSIONS.BOARD.Min_price' | translate}}:</div>
-            <nz-input-number [ngModel]="minPrice$ | async" (ngModelChange)="minPrice$.next($event)" type="number" id="price" nzMin="0"
+            <nz-input-number [nzChangeOnWheel]="false" [ngModel]="minPrice$ | async" (ngModelChange)="minPrice$.next($event)" type="number" id="price" nzMin="0"
             nzMax="999999999"></nz-input-number>
           </div>
         </div>

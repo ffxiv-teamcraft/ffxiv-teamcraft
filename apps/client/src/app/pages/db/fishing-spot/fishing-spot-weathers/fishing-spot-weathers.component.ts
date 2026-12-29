@@ -12,7 +12,7 @@ import { XivapiIconPipe } from '../../../../pipes/pipes/xivapi-icon.pipe';
 import { I18nRowPipe } from '../../../../core/i18n/i18n-row.pipe';
 import { I18nPipe } from '../../../../core/i18n.pipe';
 import { AsyncPipe, DecimalPipe, DatePipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 
 @Component({

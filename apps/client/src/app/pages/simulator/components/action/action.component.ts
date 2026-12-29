@@ -9,7 +9,7 @@ import { ActionIconPipe } from '../../../../pipes/pipes/action-icon.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
-import { ExtendedModule } from '@angular/flex-layout/extended';
+import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { XivapiActionTooltipDirective } from '../../../../modules/tooltip/xivapi-action-tooltip/xivapi-action-tooltip.directive';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NgClass } from '@angular/common';

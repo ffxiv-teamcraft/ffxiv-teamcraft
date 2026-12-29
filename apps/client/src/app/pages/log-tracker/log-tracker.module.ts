@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LogTrackerComponent } from './log-tracker/log-tracker.component';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { FormsModule } from '@angular/forms';
 import { CoreModule } from '../../core/core.module';
 import { RouterModule, Routes } from '@angular/router';

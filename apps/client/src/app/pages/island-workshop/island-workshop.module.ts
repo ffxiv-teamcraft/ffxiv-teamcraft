@@ -8,7 +8,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';
 import { CoreModule } from '../../core/core.module';
-import { FlexModule } from '@angular/flex-layout';
+import { FlexModule } from '@ngbracket/ngx-layout';
 import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';

@@ -61,5 +61,6 @@ Thumbs.db
 /functions/lib/
 
 .nx/cache
+.nx/workspace-data
 # Local security scan reports (contain user content)
 db-comments-scan-*.json

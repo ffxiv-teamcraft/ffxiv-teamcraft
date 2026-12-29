@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CoreModule } from '../../core/core.module';
 import { FormsModule } from '@angular/forms';
 import { LayoutEditorRowComponent } from './layout-editor-row/layout-editor-row.component';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { PipesModule } from '../../pipes/pipes.module';
 
 

@@ -33,7 +33,7 @@ export function getItemSource<T = any>(item: ExtractRow & { alarms?: AlarmDetail
     if (type === DataType.ALARMS && item.alarms && item.alarms.length > 0) {
       return item.alarms;
     } else {
-      return isObject ? {} : [] as any;
+      return (isObject ? {} : []) as any;
     }
   } else {
     return structuredClone(source.data);

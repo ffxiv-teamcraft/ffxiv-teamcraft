@@ -1,7 +1,7 @@
 import { defer, from, Observable, of, Subject } from 'rxjs';
 import { DataModel } from '../data-model';
 import { NgSerializerService } from '@kaiu/ng-serializer';
-import { NgZone } from '@angular/core';
+import { EnvironmentInjector, inject, NgZone, runInInjectionContext } from '@angular/core';
 import { PendingChangesService } from '../../pending-changes/pending-changes.service';
 import { catchError, distinctUntilChanged, filter, finalize, map, retry, shareReplay, tap } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
@@ -35,6 +35,12 @@ import { isEqual } from 'lodash';
 export abstract class FirestoreStorage<T extends DataModel> {
 
   protected static OPERATIONS: Record<string, Record<'read' | 'write' | 'delete', number>> = {};
+
+  /**
+   * AngularFire only brings results back into Angular's zone when it is called in an injection context, and these
+   * reads are mostly made from effects and event handlers. Without it, views may not refresh when data arrives.
+   */
+  protected injector = inject(EnvironmentInjector);
 
   protected cache: { [index: string]: Observable<T> } = {};
 
@@ -109,7 +115,7 @@ export abstract class FirestoreStorage<T extends DataModel> {
     if (filterQuery.length === 0) {
       return this.getAll();
     }
-    return collectionData(query(this.collection, ...filterQuery).withConverter(this.converter)).pipe(
+    return runInInjectionContext(this.injector, () => collectionData(query(this.collection, ...filterQuery).withConverter(this.converter))).pipe(
       catchError(error => {
         console.error(`QUERY ${this.getBaseUri()}`);
         console.error(error);
@@ -120,7 +126,7 @@ export abstract class FirestoreStorage<T extends DataModel> {
   }
 
   public getAll(): Observable<T[]> {
-    return collectionData(this.collection).pipe(
+    return runInInjectionContext(this.injector, () => collectionData(this.collection)).pipe(
       catchError(error => {
         console.error(`CollectionData ${this.getBaseUri()}`);
         console.error(error);
@@ -150,7 +156,7 @@ export abstract class FirestoreStorage<T extends DataModel> {
 
   get(key: string, forceRefresh = false): Observable<T> {
     if (this.cache[key] === undefined || forceRefresh) {
-      this.cache[key] = docSnapshots(this.docRef(key))
+      this.cache[key] = runInInjectionContext(this.injector, () => docSnapshots(this.docRef(key)))
         .pipe(
           catchError(error => {
             console.error(`GET ${this.getBaseUri()}/${key}`);

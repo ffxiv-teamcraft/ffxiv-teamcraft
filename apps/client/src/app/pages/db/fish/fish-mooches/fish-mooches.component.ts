@@ -9,7 +9,7 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { I18nNameComponent } from '../../../../core/i18n/i18n-name/i18n-name.component';
 import { ItemIconComponent } from '../../../../modules/item-icon/item-icon/item-icon.component';
 import { AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { Observable } from 'rxjs';
 

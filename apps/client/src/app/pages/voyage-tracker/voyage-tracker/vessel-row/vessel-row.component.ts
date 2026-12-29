@@ -15,7 +15,7 @@ import { VesselRankColumnComponent } from './vessel-rank-column/vessel-rank-colu
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 
 @Component({

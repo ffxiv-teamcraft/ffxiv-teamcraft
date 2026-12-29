@@ -1,6 +1,7 @@
 <div nz-popover
   [nzPopoverTitle]="voyageDetailsTitle"
-  nzPopoverPlacement="topRight"
+  [nzPopoverPlacement]="['topRight', 'topLeft', 'bottomRight', 'bottomLeft']"
+  [nzPopoverOverlayStyle]="{ 'max-width': '60vw' }"
   [nzPopoverContent]="voyageDetailsContent">
   <nz-breadcrumb [nzSeparator]="iconTemplate">
     @for (sector of vessel?.destinations; track sector) {

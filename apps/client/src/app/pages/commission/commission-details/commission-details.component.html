@@ -2,7 +2,7 @@
   <app-fullpage-message>{{'COMMISSIONS.Not_found' | translate}}</app-fullpage-message>
 } @else {
   @if (display$ | async; as display) {
-    <nz-card nzBorderless="false">
+    <nz-card nzBordered="true">
       <nz-card-meta [nzAvatar]="avatarTemplate" [nzDescription]="description"
         [nzTitle]="title">
         <ng-template #title>

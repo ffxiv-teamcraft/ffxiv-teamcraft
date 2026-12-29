@@ -14,7 +14,7 @@ export class MapIdsExtractor extends AbstractExtractor {
               id: +map.index,
               zone: +map.PlaceName.index,
               name: map.PlaceName.Name_en,
-              territory: +map.TerritoryType?.index ?? 0,
+              territory: +map.TerritoryType?.index,
               scale: +map.SizeFactor,
               weatherRate: map.TerritoryType?.WeatherRate ?? null
             });

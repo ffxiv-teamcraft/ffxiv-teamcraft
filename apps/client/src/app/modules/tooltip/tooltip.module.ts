@@ -7,7 +7,7 @@ import { XivapiActionTooltipComponent } from './xivapi-action-tooltip/xivapi-act
 import { XivapiItemTooltipDirective } from './xivapi-tooltip/xivapi-item-tooltip.directive';
 import { XivapiActionTooltipDirective } from './xivapi-action-tooltip/xivapi-action-tooltip.directive';
 import { XivapiItemTooltipComponent } from './xivapi-tooltip/xivapi-item-tooltip.component';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { TranslateModule } from '@ngx-translate/core';
 import { PipesModule } from '../../pipes/pipes.module';
 import { UiTextPipe } from './xiv-ui-text.pipe';

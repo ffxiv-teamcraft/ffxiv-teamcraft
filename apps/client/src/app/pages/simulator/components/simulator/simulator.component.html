@@ -335,7 +335,7 @@
                         </nz-form-label>
                         <nz-form-control>
                           <nz-input-group nzAddOnAfter="+{{bonuses.craftsmanship}}">
-                            <nz-input-number [nzMin]="0" class="input-number-with-addon" formControlName="craftsmanship"
+                            <nz-input-number [nzChangeOnWheel]="false" [nzMin]="0" class="input-number-with-addon" formControlName="craftsmanship"
                                              id="craftsmanship"></nz-input-number>
                           </nz-input-group>
                         </nz-form-control>
@@ -345,7 +345,7 @@
                         </nz-form-label>
                         <nz-form-control>
                           <nz-input-group nzAddOnAfter="+{{bonuses.control}}">
-                            <nz-input-number [nzMin]="0" class="input-number-with-addon" formControlName="control"
+                            <nz-input-number [nzChangeOnWheel]="false" [nzMin]="0" class="input-number-with-addon" formControlName="control"
                                              id="control"></nz-input-number>
                           </nz-input-group>
                         </nz-form-control>
@@ -354,7 +354,7 @@
                         <nz-form-label nzFor="cp" nzRequired>{{ 'SIMULATOR.Cp_amount' | translate }}</nz-form-label>
                         <nz-form-control>
                           <nz-input-group nzAddOnAfter="+{{bonuses.cp}}">
-                            <nz-input-number [nzMin]="0" class="input-number-with-addon" formControlName="cp"
+                            <nz-input-number [nzChangeOnWheel]="false" [nzMin]="0" class="input-number-with-addon" formControlName="cp"
                                              id="cp"></nz-input-number>
                           </nz-input-group>
                         </nz-form-control>
@@ -366,7 +366,7 @@
                       <nz-form-item>
                         <nz-form-label nzFor="level" nzRequired>{{ 'SIMULATOR.Level' | translate }}</nz-form-label>
                         <nz-form-control>
-                          <nz-input-number [nzMin]="0" formControlName="level" id="level"></nz-input-number>
+                          <nz-input-number [nzChangeOnWheel]="false" [nzMin]="0" formControlName="level" id="level"></nz-input-number>
                         </nz-form-control>
                       </nz-form-item>
                       <nz-form-item>
@@ -427,7 +427,7 @@
                           <div>
                             <nz-form-control>
                               <nz-input-group nzAddOnAfter="/ {{ingredient.max}}">
-                                <nz-input-number [(ngModel)]="ingredient.amount" [nzMax]="ingredient.max"
+                                <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="ingredient.amount" [nzMax]="ingredient.max"
                                                  [nzMin]="0"
                                                  class="input-number-with-addon"></nz-input-number>
                               </nz-input-group>
@@ -449,7 +449,7 @@
                     <h3>{{ 'SIMULATOR.CONFIGURATION.Starting_quality' | translate }}</h3>
                     <nz-form-control class="hq-input">
                       <nz-input-group nzAddOnAfter="/ {{simulation.recipe.quality}}">
-                        <nz-input-number (ngModelChange)="forcedStartingQuality$.next($event)"
+                        <nz-input-number [nzChangeOnWheel]="false" (ngModelChange)="forcedStartingQuality$.next($event)"
                                          [ngModel]="forcedStartingQuality$ | async"
                                          [nzMax]="simulation.recipe.quality"
                                          [nzMin]="0"
@@ -547,7 +547,7 @@
                     <div class="consumable-col" fxLayout="column" fxLayoutGap="10px">
                       <nz-select [(ngModel)]="selectedFreeCompanyActions" (ngModelChange)="dirtyConsumables = true"
                                  [nzPlaceHolder]="'SIMULATOR.CONFIGURATION.Action' | translate"
-                                 nzAllowClear nzMode="multiple">
+                                 nzAllowClear nzMode="multiple" [nzShowArrow]="false">
                         @for (type of ['Control', 'Craftsmanship']; track type) {
                           <nz-option-group
                             [nzLabel]="('SIMULATOR.CONFIGURATION.'+type) | translate">

@@ -9,7 +9,7 @@
     <nz-form-label [nzSm]="8" [nzXs]="24">{{'ALARMS.CUSTOM.Spawn' | translate}}</nz-form-label>
     <nz-form-control [nzSm]="16" [nzXs]="24">
       <nz-input-group class="spawn-input" nzAddOnAfter=":00">
-        <nz-input-number mouseWheel [nzMax]="SPAWN_VALIDATOR.max" [nzMin]="SPAWN_VALIDATOR.min" [nzStep]="1" class="input-number-with-addon"
+        <nz-input-number [nzChangeOnWheel]="false" mouseWheel [nzMax]="SPAWN_VALIDATOR.max" [nzMin]="SPAWN_VALIDATOR.min" [nzStep]="1" class="input-number-with-addon"
           formControlName="spawn"
           (mouseWheelUp)="adjust('spawn', 1)" (mouseWheelDown)="adjust('spawn', -1)"
         id="spawn"></nz-input-number>
@@ -26,7 +26,7 @@
   <nz-form-item>
     <nz-form-label [nzSm]="8" [nzXs]="24">{{'ALARMS.CUSTOM.Duration' | translate}}</nz-form-label>
     <nz-form-control [nzSm]="16" [nzXs]="24">
-      <nz-input-number mouseWheel [nzMax]="DURATION_VALIDATOR.max" [nzMin]="DURATION_VALIDATOR.min" formControlName="duration"
+      <nz-input-number [nzChangeOnWheel]="false" mouseWheel [nzMax]="DURATION_VALIDATOR.max" [nzMin]="DURATION_VALIDATOR.min" formControlName="duration"
         (mouseWheelUp)="adjust('duration', 1)" (mouseWheelDown)="adjust('duration', -1)">
       </nz-input-number>
     </nz-form-control>
@@ -65,7 +65,7 @@
   <nz-form-item>
     <nz-form-label [nzSm]="8" [nzXs]="24">{{'ALARMS.CUSTOM.Weather' | translate}}</nz-form-label>
     <nz-form-control [nzSm]="16" [nzXs]="24">
-      <nz-select formControlName="weathers" nzAllowClear nzMode="multiple">
+      <nz-select formControlName="weathers" nzAllowClear nzMode="multiple" [nzShowArrow]="false">
         @for (weather of mapWeathers$ | async; track weather) {
           <nz-option [nzLabel]="weather | i18nRow:'weathers' | i18n"
           [nzValue]="weather"></nz-option>
@@ -76,7 +76,7 @@
   <nz-form-item>
     <nz-form-label [nzSm]="8" [nzXs]="24">{{'ALARMS.CUSTOM.Weather_from' | translate}}</nz-form-label>
     <nz-form-control [nzSm]="16" [nzXs]="24">
-      <nz-select formControlName="weathersFrom" nzAllowClear nzMode="multiple">
+      <nz-select formControlName="weathersFrom" nzAllowClear nzMode="multiple" [nzShowArrow]="false">
         @for (weather of mapWeathers$ | async; track weather) {
           <nz-option [nzLabel]="weather | i18nRow:'weathers' | i18n"
           [nzValue]="weather"></nz-option>
@@ -87,7 +87,7 @@
   <nz-form-item>
     <nz-form-label [nzSm]="8" [nzXs]="24">X</nz-form-label>
     <nz-form-control [nzSm]="16" [nzXs]="24">
-      <nz-input-number mouseWheel [nzMax]="X_VALIDATOR.max" [nzMin]="X_VALIDATOR.min" formControlName="x"
+      <nz-input-number [nzChangeOnWheel]="false" mouseWheel [nzMax]="X_VALIDATOR.max" [nzMin]="X_VALIDATOR.min" [nzStep]="0.1" formControlName="x"
         (mouseWheelUp)="adjust('x', 1)" (mouseWheelDown)="adjust('x', -1)">
       </nz-input-number>
     </nz-form-control>
@@ -95,7 +95,7 @@
   <nz-form-item>
     <nz-form-label [nzSm]="8" [nzXs]="24">Y</nz-form-label>
     <nz-form-control [nzSm]="16" [nzXs]="24">
-      <nz-input-number mouseWheel [nzMax]="Y_VALIDATOR.max" [nzMin]="Y_VALIDATOR.min" formControlName="y"
+      <nz-input-number [nzChangeOnWheel]="false" mouseWheel [nzMax]="Y_VALIDATOR.max" [nzMin]="Y_VALIDATOR.min" [nzStep]="0.1" formControlName="y"
         (mouseWheelUp)="adjust('y', 1)" (mouseWheelDown)="adjust('y', -1)">
       </nz-input-number>
     </nz-form-control>

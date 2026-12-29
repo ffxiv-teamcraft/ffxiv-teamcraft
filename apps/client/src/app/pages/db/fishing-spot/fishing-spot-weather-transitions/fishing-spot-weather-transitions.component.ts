@@ -13,7 +13,7 @@ import { I18nRowPipe } from '../../../../core/i18n/i18n-row.pipe';
 import { I18nPipe } from '../../../../core/i18n.pipe';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe, DecimalPipe, DatePipe } from '@angular/common';
 import { NzCardModule } from 'ng-zorro-antd/card';
 

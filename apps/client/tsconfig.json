@@ -6,7 +6,8 @@
     "allowSyntheticDefaultImports": true,
     "experimentalDecorators": true,
     "target": "es2020",
-    "module": "es2020"
+    "module": "es2020",
+    "moduleResolution": "bundler"
   },
   "exclude": [
     "test.ts",

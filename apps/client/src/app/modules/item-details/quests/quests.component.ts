@@ -5,7 +5,7 @@ import { I18nRowPipe } from '../../../core/i18n/i18n-row.pipe';
 import { I18nPipe } from '../../../core/i18n.pipe';
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
 import { RouterLink } from '@angular/router';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { LazyScrollComponent } from '../../lazy-scroll/lazy-scroll/lazy-scroll.component';
 
 @Component({

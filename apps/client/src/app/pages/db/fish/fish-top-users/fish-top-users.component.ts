@@ -10,7 +10,7 @@ import { ItemIconComponent } from '../../../../modules/item-icon/item-icon/item-
 import { UserAvatarComponent } from '../../../../modules/user-avatar/user-avatar/user-avatar.component';
 import { NzListModule } from 'ng-zorro-antd/list';
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzCardModule } from 'ng-zorro-antd/card';
 
 @Component({

@@ -3,7 +3,7 @@ import { Observable, of } from 'rxjs';
 import { I18nName } from '@ffxiv-teamcraft/types';
 import { I18nNameLazy } from '../../../model/common/i18n-name-lazy';
 import { UiTextPipe } from '../../tooltip/xiv-ui-text.pipe';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { AsyncPipe, UpperCasePipe } from '@angular/common';
 
 @Component({

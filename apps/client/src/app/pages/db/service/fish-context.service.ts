@@ -3,13 +3,12 @@ import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
 import { distinctUntilChanged, filter, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 import { EorzeanTimeService } from '../../../core/eorzea/eorzean-time.service';
 import { SettingsService } from '../../../modules/settings/settings.service';
-import { FishDataService } from './fish-data.service';
+import { FishDataService, FishQueryResult } from './fish-data.service';
 import { ItemContextService } from './item-context.service';
 import { mapIds } from '../../../core/data/sources/map-ids';
 import { weatherIndex } from '../../../core/data/sources/weather-index';
 import { LazyDataFacade } from '../../../lazy-data/+state/lazy-data.facade';
 import { safeCombineLatest } from '../../../core/rxjs/safe-combine-latest';
-import { ApolloQueryResult } from '@apollo/client/core';
 
 export interface Occurrence {
   id: number;
@@ -21,7 +20,7 @@ export interface Occurrences<T = Occurrence, K extends string | number = number>
   byId: Record<K, T>;
 }
 
-export type OccurrencesResult<T = Occurrence, K extends string | number = number> = ApolloQueryResult<Occurrences<T, K>>;
+export type OccurrencesResult<T = Occurrence, K extends string | number = number> = FishQueryResult<Occurrences<T, K>>;
 
 export interface WeatherTransitionOccurrence {
   fromId: number;
@@ -45,7 +44,7 @@ export interface Datagrid<T extends string | number = number> {
 }
 
 const occurrenceResultMapper = <T extends string, I extends string>(key: T, innerKey: I) => (
-  res: ApolloQueryResult<Record<T, Array<Record<I | 'occurences', number>>>>
+  res: FishQueryResult<Record<T, Array<Record<I | 'occurences', number>>>>
 ): OccurrencesResult => {
   const data = res.data?.[key].reduce(
     ({ total, byId }, row) => {
@@ -65,7 +64,7 @@ const datagridResultMapper = <DataKey extends string, RowKey extends string | nu
   dataKey: DataKey,
   rowKey: RowKey,
   colKey: ColKey
-) => (res: ApolloQueryResult<Record<DataKey, Array<Record<RowKey | ColKey | 'occurences', number>>>>): ApolloQueryResult<Datagrid<number>> => {
+) => (res: FishQueryResult<Record<DataKey, Array<Record<RowKey | ColKey | 'occurences', number>>>>): FishQueryResult<Datagrid<number>> => {
   const rows = res.data?.[dataKey];
   if (!rows) return { ...res, data: undefined };
   const data: Datagrid<number> = { colDefs: [], data: [], totals: {} };
@@ -355,7 +354,7 @@ export class FishContextService {
   );
 
   /** An observable containing information about the baits used to catch fish at the active spot. */
-  public readonly baitsBySpotByFish$: Observable<ApolloQueryResult<Datagrid>> = this.baitMoochesBySpot$.pipe(
+  public readonly baitsBySpotByFish$: Observable<FishQueryResult<Datagrid>> = this.baitMoochesBySpot$.pipe(
     map(res => {
       return {
         ...res,
@@ -381,12 +380,12 @@ export class FishContextService {
     switchMap((spotId) => this.data.getHooksets(undefined, spotId))
   );
 
-  public readonly tugsBySpotByFish$: Observable<ApolloQueryResult<Datagrid>> = this.hooksetTugsBySpot$.pipe(
+  public readonly tugsBySpotByFish$: Observable<FishQueryResult<Datagrid>> = this.hooksetTugsBySpot$.pipe(
     map(datagridResultMapper('tugs', 'itemId', 'tug')),
     shareReplay({ bufferSize: 1, refCount: true })
   );
 
-  public readonly hooksetsBySpotByFish$: Observable<ApolloQueryResult<Datagrid>> = this.hooksetTugsBySpot$.pipe(
+  public readonly hooksetsBySpotByFish$: Observable<FishQueryResult<Datagrid>> = this.hooksetTugsBySpot$.pipe(
     map(datagridResultMapper('hooksets', 'itemId', 'hookset')),
     shareReplay({ bufferSize: 1, refCount: true })
   );
@@ -417,7 +416,7 @@ export class FishContextService {
   }));
 
   /** An observable containing information about the fishes that can be mooched with the active fish. */
-  public readonly moochesByFish$: Observable<ApolloQueryResult<number[]>> = this.baitMoochesByFish$.pipe(
+  public readonly moochesByFish$: Observable<FishQueryResult<number[]>> = this.baitMoochesByFish$.pipe(
     map((res) => {
       const moochList = res.data?.mooches.map((val) => val.itemId);
       const data = moochList ? [...new Set(moochList)] : undefined;
@@ -433,7 +432,7 @@ export class FishContextService {
   );
 
   /** An observable containing information about the weathers during which to catch fish at the active spot. */
-  public readonly weathersBySpotByFish$: Observable<ApolloQueryResult<Datagrid>> = this.weathersBySpot$.pipe(
+  public readonly weathersBySpotByFish$: Observable<FishQueryResult<Datagrid>> = this.weathersBySpot$.pipe(
     map(datagridResultMapper('weathers', 'itemId', 'weatherId')),
     shareReplay({ bufferSize: 1, refCount: true })
   );

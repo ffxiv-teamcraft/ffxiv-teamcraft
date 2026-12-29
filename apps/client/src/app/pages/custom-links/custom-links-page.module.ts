@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { CustomLinksComponent } from './custom-links/custom-links.component';
 import { RouterModule, Routes } from '@angular/router';
 import { CoreModule } from '../../core/core.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { DatabaseModule } from '../../core/database/database.module';
 import { ListModule } from '../../modules/list/list.module';
 import { RotationsModule } from '../../modules/rotations/rotations.module';

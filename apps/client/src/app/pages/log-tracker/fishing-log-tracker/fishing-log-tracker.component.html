@@ -1,6 +1,6 @@
 @if (display$ | async; as display) {
   <div>
-    <nz-tabset (nzSelectedIndexChange)="type$.next($event)" [nzSelectedIndex]="type$ | async"
+    <nz-tabs (nzSelectedIndexChange)="type$.next($event)" [nzSelectedIndex]="type$ | async"
       [nzTabBarExtraContent]="extraTemplate"
       nzAnimated="false"
       nzSize="small">
@@ -122,7 +122,7 @@
                                         <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="5px">
                                           @for (alarm of entry.alarms; track alarm) {
                                             @if (alarm | alarmDisplay | async; as display) {
-                                              <nz-button-group>
+                                              <div class="ant-btn-group">
                                                 <button (click)="toggleAlarm(display)" [nzGhost]="!display.registered" [nzSize]="'small'"
                                                   [nzType]="display.spawned?'primary':'default'"
                                                   nz-button
@@ -160,7 +160,7 @@
                                                     </ul>
                                                   </nz-dropdown-menu>
                                                 }
-                                              </nz-button-group>
+                                              </div>
                                             }
                                           }
                                           @if (entry.gatheringNode.snagging) {
@@ -292,7 +292,7 @@
             </ng-template>
           </nz-tab>
         }
-      </nz-tabset>
+      </nz-tabs>
     </div>
   }
 

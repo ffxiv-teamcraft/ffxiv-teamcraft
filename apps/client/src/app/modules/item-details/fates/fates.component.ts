@@ -6,7 +6,7 @@ import { I18nRowPipe } from '../../../core/i18n/i18n-row.pipe';
 import { I18nPipe } from '../../../core/i18n.pipe';
 import { AsyncPipe } from '@angular/common';
 import { DbButtonComponent } from '../../../core/db-button/db-button.component';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { NzListModule } from 'ng-zorro-antd/list';
 
 @Component({

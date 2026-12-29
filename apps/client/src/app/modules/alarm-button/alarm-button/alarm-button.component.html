@@ -1,5 +1,5 @@
 @if (alarm | alarmDisplay | async; as display) {
-  <nz-button-group
+  <div class="ant-btn-group"
     [timerTooltip]="useTimerTooltip ? display.remainingTime:null">
     <button (click)="toggleAlarm.emit(display)" [nzGhost]="!display.registered" [nzSize]="'small'"
       [nzType]="display.spawned?'primary':'default'"
@@ -66,5 +66,5 @@
           }
         </ul>
       </nz-dropdown-menu>
-    </nz-button-group>
+    </div>
   }

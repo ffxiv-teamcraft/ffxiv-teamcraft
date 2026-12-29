@@ -228,7 +228,7 @@
   @defer (when attachedRotation) {
     @if (recipe$ | async; as recipe) {
       @if (rotation$ | async; as rotation) {
-        <nz-button-group>
+        <div class="ant-btn-group">
           <button nz-button nzSize="small" (click)="openRotationMacroPopup.emit(rotation)"
             [nzTooltipTitle]="'LIST.ROTATION.Click_to_copy_macro' | translate"
             nz-tooltip>
@@ -241,7 +241,7 @@
               <i nz-icon nzType="desktop"></i>
             </button>
           }
-        </nz-button-group>
+        </div>
         <app-rotation-result-tag [rotation]="rotation" [recipe]="recipe" [collectable]="collectable$ | async"></app-rotation-result-tag>
       }
     }

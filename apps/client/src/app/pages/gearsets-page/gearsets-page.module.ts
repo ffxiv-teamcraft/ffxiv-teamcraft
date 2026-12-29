@@ -4,7 +4,7 @@ import { GearsetsPageComponent } from './gearsets-page/gearsets-page.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CoreModule } from '../../core/core.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { TooltipModule } from '../../modules/tooltip/tooltip.module';
 import { ProgressPopupModule } from '../../modules/progress-popup/progress-popup.module';
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';

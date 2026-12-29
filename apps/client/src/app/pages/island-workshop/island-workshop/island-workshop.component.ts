@@ -35,8 +35,8 @@ import { WorkshopPlanningComponent } from '../workshop-planning/workshop-plannin
 import { NzAlertModule } from 'ng-zorro-antd/alert';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
 import { NzInputModule } from 'ng-zorro-antd/input';
-import { FlexModule } from '@angular/flex-layout/flex';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NgTemplateOutlet, AsyncPipe } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ClipboardDirective } from '../../../core/clipboard.directive';
@@ -62,7 +62,7 @@ interface ColumnItem {
     styleUrls: ['./island-workshop.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
-    imports: [NzPageHeaderModule, NzCheckboxModule, FormsModule, NzButtonModule, NzWaveModule, ClipboardDirective, NzIconModule, NzToolTipModule, FlexModule, NzInputModule, NzInputNumberModule, NzAlertModule, WorkshopPlanningComponent, NgTemplateOutlet, NzDividerModule, NzGridModule, NzCardModule, ItemIconComponent, I18nNameComponent, NzTableModule, NzSelectModule, AsyncPipe, TranslateModule]
+    imports: [NzPageHeaderModule, NzCheckboxModule, FormsModule, NzButtonModule, NzWaveModule, ClipboardDirective, NzIconModule, NzTooltipModule, FlexModule, NzInputModule, NzInputNumberModule, NzAlertModule, WorkshopPlanningComponent, NgTemplateOutlet, NzDividerModule, NzGridModule, NzCardModule, ItemIconComponent, I18nNameComponent, NzTableModule, NzSelectModule, AsyncPipe, TranslateModule]
 })
 export class IslandWorkshopComponent extends TeamcraftComponent {
 

@@ -8,7 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 
 import { FullpageMessageModule } from '../../modules/fullpage-message/fullpage-message.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { ProgressPopupModule } from '../../modules/progress-popup/progress-popup.module';
 import { WorkshopModule } from '../../modules/workshop/workshop.module';
 import { TeamsModule } from '../../modules/teams/teams.module';

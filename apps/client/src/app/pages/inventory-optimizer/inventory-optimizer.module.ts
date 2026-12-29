@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { InventoryOptimizerComponent } from './inventory-optimizer/inventory-optimizer.component';
 import { INVENTORY_OPTIMIZER } from './optimizations/inventory-optimizer';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { CoreModule } from '../../core/core.module';
 import { PipesModule } from '../../pipes/pipes.module';
 import { CanBeBought } from './optimizations/can-be-bought';

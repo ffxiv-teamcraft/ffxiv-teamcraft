@@ -2,24 +2,24 @@
   <div fxLayout="column">
     <div class="form-row" nz-row>
       <div [nzXs]="8" nz-col>{{'Level' | translate}}</div>
-      <nz-input-number [(ngModel)]="set.level" [nzXs]="16" nz-col></nz-input-number>
+      <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="set.level" [nzXs]="16" nz-col></nz-input-number>
     </div>
     @if (jobId <= 15) {
       <div class="form-row" nz-row>
         <div [nzXs]="8" nz-col>{{'SIMULATOR.CONFIGURATION.STATS.CP' | translate}}</div>
-        <nz-input-number [(ngModel)]="set.cp" [nzXs]="16" nz-col></nz-input-number>
+        <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="set.cp" [nzXs]="16" nz-col></nz-input-number>
       </div>
     }
     @if (jobId <= 15) {
       <div class="form-row" nz-row>
         <div [nzXs]="8" nz-col>{{'SIMULATOR.CONFIGURATION.STATS.Craftsmanship' | translate}}</div>
-        <nz-input-number [(ngModel)]="set.craftsmanship" [nzXs]="16" nz-col></nz-input-number>
+        <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="set.craftsmanship" [nzXs]="16" nz-col></nz-input-number>
       </div>
     }
     @if (jobId <= 15) {
       <div class="form-row" nz-row>
         <div [nzXs]="8" nz-col>{{'SIMULATOR.CONFIGURATION.STATS.Control' | translate}}</div>
-        <nz-input-number [(ngModel)]="set.control" [nzXs]="16" nz-col></nz-input-number>
+        <nz-input-number [nzChangeOnWheel]="false" [(ngModel)]="set.control" [nzXs]="16" nz-col></nz-input-number>
       </div>
     }
     @if (jobId <= 15) {

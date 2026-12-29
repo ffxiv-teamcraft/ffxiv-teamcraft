@@ -10,7 +10,7 @@ import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { UserAvatarComponent } from '../../user-avatar/user-avatar/user-avatar.component';
 import { FavoriteButtonComponent } from '../../favorites/favorite-button/favorite-button.component';
 import { NgTemplateOutlet, AsyncPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 @Component({
   selector: 'app-folder-page',

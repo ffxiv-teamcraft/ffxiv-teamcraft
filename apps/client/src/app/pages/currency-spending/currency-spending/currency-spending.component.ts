@@ -28,7 +28,7 @@ import { I18nNameComponent } from '../../../core/i18n/i18n-name/i18n-name.compon
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { LazyShop } from '@ffxiv-teamcraft/data/model/lazy-shop';
 import { MarketboardItem } from '../../../core/api/market/marketboard-item';
 import { MarketPriceService, PriceCalculationMode, PriceModeOption } from '../../../core/api/market/market-price.service';

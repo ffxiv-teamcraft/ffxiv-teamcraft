@@ -20,6 +20,8 @@ export class ProgressPopupService {
       nzFooter: null,
       nzClosable: false,
       nzMaskClosable: false,
+      // The closing animation never ends in a hidden tab, and callers save the list once the dialog is closed
+      nzNoAnimation: true,
       nzContent: ProgressPopupComponent,
       nzData: { operation$: operation$.pipe(shareReplay()), count: operationsCount }
     }).afterClose;

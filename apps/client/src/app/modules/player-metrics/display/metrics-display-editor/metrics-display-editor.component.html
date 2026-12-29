@@ -61,7 +61,7 @@
               @if (getItemNameCompletion(filter.name + filter.args.join('-'), filter.args) | async; as completion) {
                 <nz-form-control nzSpan="16">
                   <nz-select
-                    nzMode="multiple"
+                    nzMode="multiple" [nzShowArrow]="false"
                     nzAllowClear
                     nzShowSearch
                     [(ngModel)]="filter.args"
@@ -80,7 +80,7 @@
               <nz-form-label nzSpan="8">{{'METRICS.EDITOR.Accepted_sources' | translate}}</nz-form-label>
               <nz-form-control nzSpan="16">
                 <nz-select
-                  nzMode="multiple"
+                  nzMode="multiple" [nzShowArrow]="false"
                   nzAllowClear
                   nzShowSearch
                   [(ngModel)]="filter.args"

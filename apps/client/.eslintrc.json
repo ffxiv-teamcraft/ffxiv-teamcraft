@@ -10,6 +10,8 @@
         "prefer-rest-params": "off",
         "no-useless-escape": "off",
         "@angular-eslint/no-input-rename": "off",
+        "@angular-eslint/prefer-standalone": "off",
+        "@angular-eslint/prefer-inject": "off",
         "@angular-eslint/directive-selector": [
           "error",
           {
@@ -32,7 +34,8 @@
       "files": ["*.html"],
       "extends": ["plugin:@nx/angular-template"],
       "rules": {
-        "@angular-eslint/template/no-negated-async": "off"
+        "@angular-eslint/template/no-negated-async": "off",
+        "@angular-eslint/template/prefer-control-flow": "off"
       }
     }
   ]

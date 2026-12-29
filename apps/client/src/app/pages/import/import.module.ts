@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ListModule } from '../../modules/list/list.module';
 import { CoreModule } from '../../core/core.module';
 
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { ItemIconModule } from '../../modules/item-icon/item-icon.module';
 import { PipesModule } from '../../pipes/pipes.module';
 import { FormsModule } from '@angular/forms';

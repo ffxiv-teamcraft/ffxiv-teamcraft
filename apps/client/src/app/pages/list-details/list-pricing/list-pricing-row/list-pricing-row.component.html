@@ -45,7 +45,7 @@
         <i nz-icon nzType="user" nzTheme="outline" nz-tooltip [nzTooltipTitle]="'PRICING.Price_from_vendor' | translate"></i>
       }
       <div class="input-group" fxLayout="row" fxLayoutAlign="flex-end center">
-        <nz-input-group [nzAddOnBefore]="addonBeforeNQ" nzCompact nzSize="small">
+        <nz-input-group class="ant-input-group-compact" [nzAddOnBefore]="addonBeforeNQ" nzSize="small">
           <ng-template #addonBeforeNQ>
             <div class="server-span" [class.has-server]="itemPrice.price.nqServer">NQ@if (itemPrice.price.fromMB && itemPrice.price.nqServer) {
               <span>
@@ -55,14 +55,14 @@
           <input [(ngModel)]="itemPrice.price.nq" [disabled]="(isCraft$ | async) === true && !itemPrice.custom" class="price" lang="en-150" min="0"
             nz-input type="number" (ngModelChange)="itemPrice.price.fromVendor = false;itemPrice.price.fromMB = false;updates$.next(itemPrice)">
         </nz-input-group>
-        <nz-input-group [nzAddOnBefore]="'x'" nzCompact nzSize="small" class="addon-no-radius">
+        <nz-input-group [nzAddOnBefore]="'x'" nzSize="small" class="ant-input-group-compact addon-no-radius">
           <input [(ngModel)]="itemPrice.amount.nq" [max]="listRow.amount" class="amount" lang="en-150" min="0"
             nz-input type="number" (ngModelChange)="updates$.next(itemPrice)">
         </nz-input-group>
       </div>
       @if (showHqInput$ | async) {
         <div class="input-group" fxLayout="row" fxLayoutAlign="flex-end center">
-          <nz-input-group [nzAddOnBefore]="addonBeforeHQ" nzCompact nzSize="small">
+          <nz-input-group class="ant-input-group-compact" [nzAddOnBefore]="addonBeforeHQ" nzSize="small">
             <ng-template #addonBeforeHQ>
               <div class="server-span" [class.has-server]="itemPrice.price.hqServer">HQ@if (itemPrice.price.fromMB && itemPrice.price.hqServer) {
                 <span>
@@ -72,7 +72,7 @@
             <input [(ngModel)]="itemPrice.price.hq" [disabled]="!itemPrice.custom" class="price" lang="en-150" min="0"
               nz-input type="number" (ngModelChange)="itemPrice.price.fromVendor = false;itemPrice.price.fromMB = false;updates$.next(itemPrice)">
           </nz-input-group>
-          <nz-input-group [nzAddOnBefore]="'x'" nzCompact nzSize="small" class="addon-no-radius">
+          <nz-input-group [nzAddOnBefore]="'x'" nzSize="small" class="ant-input-group-compact addon-no-radius">
             <input [(ngModel)]="itemPrice.amount.hq" [max]="listRow.amount" class="amount" lang="en-150" min="0"
               nz-input type="number" (ngModelChange)="updates$.next(itemPrice)">
           </nz-input-group>

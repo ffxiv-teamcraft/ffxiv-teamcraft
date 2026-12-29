@@ -597,7 +597,7 @@
                       </div>
                       <ng-template #addToList>
                         <ng-container *ngIf="toSearchResult(data) as searchResult">
-                          <nz-input-group [nzAddOnAfter]="addButton" [nzCompact]="true" class="amount-input">
+                          <nz-input-group [nzAddOnAfter]="addButton" class="ant-input-group-compact amount-input">
                             <input #amountInput (keydown.enter)="addItemsToList(searchResult, +amountInput.value)"
                                    [ngModel]="1"
                                    nz-input type="number">

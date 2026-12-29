@@ -70,7 +70,7 @@
                     <nz-input-group [nzAddOnBefore]="'SEARCH.Item_type' | translate"
                     >
                       <nz-select class="filter-select-compact with-addon-before" formControlName="itemCategories"
-                                 nzMode="multiple" nzShowSearch [nzPlaceHolder]="'SEARCH.Item_type_placeholder' | translate">
+                                 nzMode="multiple" [nzShowArrow]="false" nzShowSearch [nzPlaceHolder]="'SEARCH.Item_type_placeholder' | translate">
                         <nz-option [nzLabel]="'SEARCH.Any' | translate" [nzValue]="null"></nz-option>
                         @for (uiCategory of uiCategories$ | async; track uiCategory) {
                           <nz-option [nzLabel]="uiCategory.data | i18n"
@@ -160,14 +160,14 @@
               >
                 <!--common lvl filter-->
                 @if (shouldShowLvlFilter(searchType)) {
-                  <nz-input-group class="input-range with-addon-before" nzCompact
+                  <nz-input-group class="ant-input-group-compact input-range with-addon-before"
                                   [nzAddOnBefore]="'SEARCH.Level' | translate">
                     <div fxLayout="row">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="lvlMin"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="lvlMin"
                                        (mouseWheelUp)="adjust('filtersForm', 'lvlMin', 1, 0, curMaxLevel)"
                                        (mouseWheelDown)="adjust('filtersForm', 'lvlMin', -1, 0, curMaxLevel)"></nz-input-number>
                       <input nzSize="large" disabled nz-input placeholder="-" type="text">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="1" [nzPrecision]="0" formControlName="lvlMax"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="1" [nzPrecision]="0" formControlName="lvlMax"
                                        (mouseWheelUp)="adjust('filtersForm', 'lvlMax', 1, 1, curMaxLevel)"
                                        (mouseWheelDown)="adjust('filtersForm', 'lvlMax', -1, 1, curMaxLevel)"></nz-input-number>
                     </div>
@@ -175,14 +175,14 @@
                 }
                 <!--elvl filter-->
                 @if (searchType === searchTypes.ITEM || searchType === searchTypes.RECIPE) {
-                  <nz-input-group class="input-range with-addon-before" nzCompact
+                  <nz-input-group class="ant-input-group-compact input-range with-addon-before"
                                   [nzAddOnBefore]="'SEARCH.Required_level' | translate">
                     <div fxLayout="row">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="elvlMin"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="elvlMin"
                                        (mouseWheelUp)="adjust('filtersForm', 'elvlMin', 1, 0, curMaxLevel)"
                                        (mouseWheelDown)="adjust('filtersForm', 'elvlMin', -1, 0, curMaxLevel)"></nz-input-number>
                       <input nzSize="large" disabled nz-input placeholder="-" type="text">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="1" [nzPrecision]="0" formControlName="elvlMax"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="1" [nzPrecision]="0" formControlName="elvlMax"
                                        (mouseWheelUp)="adjust('filtersForm', 'elvlMax', 1, 1, curMaxLevel)"
                                        (mouseWheelDown)="adjust('filtersForm', 'elvlMax', -1, 1, curMaxLevel)"></nz-input-number>
                     </div>
@@ -190,14 +190,14 @@
                 }
                 <!--Ilvl filter-->
                 @if (searchType === searchTypes.ITEM || searchType === searchTypes.RECIPE) {
-                  <nz-input-group class="input-range with-addon-before" nzCompact
+                  <nz-input-group class="ant-input-group-compact input-range with-addon-before"
                                   [nzAddOnBefore]="'SEARCH.Item_level' | translate">
                     <div fxLayout="row">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="maxilvlFilter" [nzMin]="0" [nzPrecision]="0" formControlName="ilvlMin"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="maxilvlFilter" [nzMin]="0" [nzPrecision]="0" formControlName="ilvlMin"
                                        (mouseWheelUp)="adjust('filtersForm', 'ilvlMin', 1, 0, maxilvlFilter)"
                                        (mouseWheelDown)="adjust('filtersForm', 'ilvlMin', -1, 0, maxilvlFilter)"></nz-input-number>
                       <input nzSize="large" disabled nz-input placeholder="-" type="text">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="maxilvlFilter" [nzMin]="1" [nzPrecision]="0" formControlName="ilvlMax"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="maxilvlFilter" [nzMin]="1" [nzPrecision]="0" formControlName="ilvlMax"
                                        (mouseWheelUp)="adjust('filtersForm', 'ilvlMax', 1, 1, maxilvlFilter)"
                                        (mouseWheelDown)="adjust('filtersForm', 'ilvlMax', -1, 1, maxilvlFilter)"></nz-input-number>
                     </div>
@@ -205,14 +205,14 @@
                 }
                 <!--clvl filter-->
                 @if (searchType === searchTypes.ITEM || searchType === searchTypes.RECIPE) {
-                  <nz-input-group class="input-range with-addon-before" nzCompact
+                  <nz-input-group class="ant-input-group-compact input-range with-addon-before"
                                   [nzAddOnBefore]="'SEARCH.Recipe_level' | translate">
                     <div fxLayout="row">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="clvlMin"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="0" [nzPrecision]="0" formControlName="clvlMin"
                                        (mouseWheelUp)="adjust('filtersForm', 'clvlMin', 1, 0, curMaxLevel)"
                                        (mouseWheelDown)="adjust('filtersForm', 'clvlMin', -1, 0, curMaxLevel)"></nz-input-number>
                       <input nzSize="large" disabled nz-input placeholder="-" type="text">
-                      <nz-input-number nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="1" [nzPrecision]="0" formControlName="clvlMax"
+                      <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMax]="curMaxLevel" [nzMin]="1" [nzPrecision]="0" formControlName="clvlMax"
                                        (mouseWheelUp)="adjust('filtersForm', 'clvlMax', 1, 1, curMaxLevel)"
                                        (mouseWheelDown)="adjust('filtersForm', 'clvlMax', -1, 1, curMaxLevel)"></nz-input-number>
                     </div>
@@ -317,15 +317,15 @@
                               }
                             </nz-select>
                           </div>
-                          <nz-input-group nz-col nzMd="11" class="input-range standalone" nzCompact>
+                          <nz-input-group nz-col nzMd="11" class="ant-input-group-compact input-range standalone">
                             <div fxLayout="row">
-                              <nz-input-number nzSize="large" mouseWheel [nzMin]="1" [nzMax]="maxStatFilter" [nzPrecision]="0" class="min-input"
+                              <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMin]="0" [nzMax]="maxStatFilter" [nzPrecision]="0" class="min-input"
                                                [nzDisabled]="item.value.exclude"
                                                formControlName="min"
                                                (mouseWheelUp)="adjust('filtersForm', 'min', 1, 0, maxStatFilter, formName, i)"
-                                               (mouseWheelDown)="adjust('filtersForm', 'min', -1, -1, maxStatFilter, formName, i)"></nz-input-number>
+                                               (mouseWheelDown)="adjust('filtersForm', 'min', -1, 0, maxStatFilter, formName, i)"></nz-input-number>
                               <input nzSize="large" disabled nz-input placeholder="-" type="text">
-                              <nz-input-number nzSize="large" mouseWheel [nzMin]="1" [nzMax]="maxStatFilter"
+                              <nz-input-number [nzChangeOnWheel]="false" nzSize="large" mouseWheel [nzMin]="1" [nzMax]="maxStatFilter"
                                                [nzDisabled]="item.value.exclude"
                                                [nzPrecision]="0"
                                                formControlName="max"
@@ -507,7 +507,7 @@
         <app-page-loader [loading]="loading">
           @if (results.total > 50) {
             <nz-pagination
-              class="flex-row align-center justify-center"
+              class="flex-row align-center justify-center" nzAlign="center"
               (nzPageIndexChange)="page$.next($event)"
               [nzPageIndex]="page$ | async" [nzTotal]="results.total"
               [nzPageSize]="pageSize" [nzShowTotal]="rangeTemplate"></nz-pagination>
@@ -525,7 +525,7 @@
           }
           @if (results.total > 50) {
             <nz-pagination
-              class="flex-row align-center justify-center"
+              class="flex-row align-center justify-center" nzAlign="center"
               (nzPageIndexChange)="page$.next($event)"
               [nzPageIndex]="page$ | async" [nzTotal]="results.total"
               [nzPageSize]="pageSize" [nzShowTotal]="rangeTemplate"></nz-pagination>

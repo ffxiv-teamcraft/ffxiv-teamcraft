@@ -44,7 +44,7 @@
             [nzPlaceHolder]="'DB.Icons_shown' | translate"
             class="type-selector"
             nzAllowClear
-            nzMode="multiple"
+            nzMode="multiple" [nzShowArrow]="false"
             nzShowSearch
             >
             @for (type of availableTypes; track type) {

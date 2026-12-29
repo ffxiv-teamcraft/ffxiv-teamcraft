@@ -20,7 +20,7 @@
       <nz-progress [nzPercent]="mapDisplay.progress" nz-col [nzLg]="16" [nzMd]="12"
                    [nzStrokeColor]="settings.theme.primary"></nz-progress>
       <div nz-col [nzLg]="24" *ngIf="navigationStatus$ | async as navigationStatus">
-        <nz-button-group class="navigation-buttons">
+        <div class="ant-btn-group navigation-buttons">
           <button nz-button [disabled]="!navigationStatus.previousIncomplete"
                   (click)="selectedMap$.next(navigationStatus.previousIncomplete)">
             <span nz-icon nzType="double-left" nzTheme="outline"></span>
@@ -41,7 +41,7 @@
             {{'LIST_DETAILS.STEP_BY_STEP.Next_incomplete' | translate}}
             <span nz-icon nzType="double-right" nzTheme="outline"></span>
           </button>
-        </nz-button-group>
+        </div>
       </div>
       <div nz-col [nzLg]="7" [nzMd]="24">
         <div class="map-container">

@@ -7,7 +7,7 @@ import { observeInput } from '../../../core/rxjs/observe-input';
 import { switchMap } from 'rxjs/operators';
 import { FloorPipe } from '../../../pipes/pipes/floor.pipe';
 import { NgIf, NgFor, AsyncPipe, DecimalPipe } from '@angular/common';
-import { FlexModule } from '@angular/flex-layout/flex';
+import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { DialogComponent } from '../../../core/dialog.component';
 
 @Component({

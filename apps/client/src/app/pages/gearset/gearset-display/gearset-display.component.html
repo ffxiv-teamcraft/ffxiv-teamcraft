@@ -97,7 +97,7 @@
                         </nz-option-group>
                       }
                     </nz-select>
-                    <nz-input-number [nzMin]="1" [nzMax]="maxLevel" [ngModel]="level$ | async" (ngModelChange)="level$.next($event)"></nz-input-number>
+                    <nz-input-number [nzChangeOnWheel]="false" [nzMin]="1" [nzMax]="maxLevel" [ngModel]="level$ | async" (ngModelChange)="level$.next($event)"></nz-input-number>
                   </div>
                 }
                 <nz-select [ngModel]="food$ | async" (ngModelChange)="food$.next($event)" [style.width.px]="300"
