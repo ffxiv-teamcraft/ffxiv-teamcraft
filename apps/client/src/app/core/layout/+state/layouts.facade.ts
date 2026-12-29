@@ -143,9 +143,6 @@ export class LayoutsFacade {
                     return acc;
                   }, { accepted: [], rejected: [] }) : { accepted: orderedAccepted, rejected: [] };
                   orderedAccepted = resultWithLevel.accepted;
-                  if (!LayoutsFacade.useLevelFiltering(layout, adaptativeFilter)) {
-                    unfilteredRows.push(...resultWithLevel.rejected);
-                  }
                   return {
                     layoutRows,
                     unfilteredRows,
