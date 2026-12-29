@@ -440,23 +440,26 @@ export class LogsExtractor extends AbstractExtractor {
 
     Object.values<any>(this.notebookDivision)
       .forEach(division => {
-        this.craftingLogPages.forEach(job => {
-          job.filter(page => division.pages.includes(page.id))
-            .forEach(page => {
-              page.recipes.forEach(item => {
-                craftingLevels[item.recipeId] = division.craftLevel;
+        if (division.craftLevel !== 255) {
+          this.craftingLogPages.forEach(job => {
+            job.filter(page => division.pages.includes(page.id))
+              .forEach(page => {
+                page.recipes.forEach(item => {
+                  craftingLevels[item.recipeId] = division.craftLevel;
+                });
               });
-            });
-        });
-
-        this.gatheringLogPages.forEach(job => {
-          job.filter(page => division.pages.includes(page.id))
-            .forEach(page => {
-              page.items.forEach(item => {
-                gatheringLevels[item.itemId] = division.gatheringLevel;
+          });
+        }
+        if (division.gatheringLevel !== 255) {
+          this.gatheringLogPages.forEach(job => {
+            job.filter(page => division.pages.includes(page.id))
+              .forEach(page => {
+                page.items.forEach(item => {
+                  gatheringLevels[item.itemId] = division.gatheringLevel;
+                });
               });
-            });
-        });
+          });
+        }
       });
 
     this.persistToJsonAsset('gathering-levels', gatheringLevels);
